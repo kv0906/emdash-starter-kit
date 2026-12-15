@@ -2101,6 +2101,12 @@ section.no-rule {
 		box-shadow: none;
 	}
 
+	/* After :hover so a press still sinks while the pointer is over the button */
+	.button:active {
+		transform: translateY(1px) scale(0.98);
+		box-shadow: none;
+	}
+
 	.post-list a:hover :is(h2, h3) {
 		color: var(--color-accent);
 	}

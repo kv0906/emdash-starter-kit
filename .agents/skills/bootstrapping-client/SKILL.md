@@ -5,7 +5,7 @@ description: Turns a fresh clone or fork of this starter into a named client's s
 
 # Start a client site from the starter
 
-Work top to bottom. Each step ends with `pnpm check` green; do not stack steps on a red check. Nothing here touches Cloudflare: provisioning and deploy are in README.md and need the owner's approval.
+Work top to bottom. After each step run `pnpm check:rules` (one second) and look at the page in `pnpm dev`; run the full `pnpm check` (about a minute) at the end and before every push. Nothing here touches Cloudflare: provisioning and deploy are in README.md and need the owner's approval.
 
 ## 1. Collect before editing
 
@@ -14,6 +14,7 @@ Ask the owner for what you cannot derive: client name, production domain, site l
 ## 2. Identity
 
 ```sh
+corepack enable pnpm   # Node.js 22.23.4 or later
 pnpm install
 pnpm init:client --name "Client Name" --url https://client.example   # optional: --slug client-name --locale vi
 ```
@@ -45,7 +46,7 @@ Follow DESIGN.md. In order: colour tokens at the top of `src/styles/global.css` 
 
 ```sh
 pnpm check
-pnpm dev   # then open /_emdash/api/setup/dev-bypass?redirect=/_emdash/admin once to load the seed
+pnpm dev   # first run creates .env, loads the seed and prints the site URL and a no-password admin link
 ```
 
-Local state is in `.wrangler/`; delete it to re-apply an edited seed. Look at every page at 375px and 1280px, in each mode of the dev data toggle (worst case, empty, one item), and once with reduced motion. Then hand over with: what is still placeholder, which secrets the owner must create (README.md › Configuration), and that nothing has been deployed.
+Local state is in `.wrangler/`; delete it and restart `pnpm dev` to re-apply an edited seed. The toggle moves above the editor toolbar when you are signed in. Look at every page at 375px and 1280px, in each mode of the dev data toggle (worst case, empty, one item), and once with reduced motion. Then hand over with: what is still placeholder, which secrets the owner must create (README.md › Configuration), and that nothing has been deployed.

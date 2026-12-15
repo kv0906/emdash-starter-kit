@@ -15,12 +15,18 @@ A client-neutral website to clone or fork for each new client: Astro + [EmDash](
 
 ## Start a client project
 
+Needs Node.js 22.23.4 or later. pnpm comes with it through Corepack.
+
 Fork or clone this repository into the client's repository, then:
 
 ```bash
+corepack enable pnpm
 pnpm install
 pnpm init:client --name "Acme Studio" --url https://acme.example   # optional: --slug acme-studio --locale en
+pnpm dev
 ```
+
+Open the URL that `pnpm dev` prints. The first run creates `.env`, loads the demo content from `seed/seed.json` and prints an admin link that needs no password. That is the whole setup; nothing touches Cloudflare.
 
 `init:client` sets the site name, domain and locale in `site.config.mjs`, the Worker, D1 and R2 names in `wrangler.jsonc`, the package name, and the title in the seed. It makes no remote calls.
 
@@ -38,17 +44,12 @@ The starter is in English. To translate, change `site.config.mjs › locale`, `u
 
 ## Run locally
 
-Needs Node.js 22.23.4 or later and pnpm.
+`pnpm dev` serves the site on the port it prints (4321 unless that port is taken) and the admin at `/_emdash/admin`.
 
-```bash
-cp .env.example .env   # then fill in EMDASH_ENCRYPTION_KEY: npx emdash secrets generate
-pnpm dev
-```
-
-- Site: http://localhost:4321
-- Admin: http://localhost:4321/_emdash/admin
-- On first run, finish setup in the admin (register a passkey). In development you can skip it with `/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`. The seed loads only when setup completes.
-- Local data is in `.wrangler/`. Delete it to start over, for example after editing the seed.
+- First run, automatic: `.env` is created from `.env.example` with a new `EMDASH_ENCRYPTION_KEY`, the seed is loaded, and a dev admin is created. To do it by hand: `cp .env.example .env`, `npx emdash secrets generate --write=.env --force`, then open `/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`.
+- Sign in to the admin in development with `/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin`. Production uses passkeys.
+- The pieces of `pnpm check` run separately while you iterate: `pnpm check:rules` (1 s), `pnpm typecheck`, `pnpm build`. Run the full `pnpm check` (about a minute) before every push.
+- Local data is in `.wrangler/`. Delete it and restart `pnpm dev` to start over, for example after editing the seed.
 - The toggle at the bottom of every page in development swaps real content for stress fixtures (`?data=worst|empty|one`) to check layouts against long, missing and single-item content.
 
 ## What editors can change in the admin

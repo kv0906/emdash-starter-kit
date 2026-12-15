@@ -49,6 +49,10 @@ const hrefFor = (value: string) => {
 		font: 12px/1 system-ui, sans-serif;
 		white-space: nowrap;
 	}
+	/* EmDash's editor toolbar sits bottom-centre for a signed-in editor: stack above it. */
+	:global(body:has(#emdash-toolbar:not([hidden]))) .dev-data-toggle {
+		bottom: 72px;
+	}
 	.dev-data-toggle a {
 		padding: 7px 10px;
 		border-radius: 999px;

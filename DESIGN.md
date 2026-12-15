@@ -138,7 +138,7 @@ Rules for adding or changing motion:
 - Visible focus ring in the accent colour on every interactive element.
 - The menu button exposes `aria-expanded` and a label that changes with state; Esc closes the menu and returns focus.
 - Decorative art is `aria-hidden` with empty `alt`; content images take their alt text from the media library.
-- Form errors appear after the visitor leaves a field, and are announced in the form's status region.
+- An invalid form field is outlined once the visitor leaves it (`:user-invalid`); the browser shows its message and focuses the field on submit. Sending, success and server errors are announced in the form's status region.
 - Colour is never the only signal.
 
 ## Checking a design change

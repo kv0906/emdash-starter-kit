@@ -4,6 +4,7 @@ import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
+import devFirstRun from "./scripts/dev-first-run.mjs";
 import site from "./site.config.mjs";
 
 const { routes, modules, fonts } = site;
@@ -47,6 +48,7 @@ export default defineConfig({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
 		}),
+		devFirstRun(),
 	],
 	devToolbar: { enabled: false },
 	// `astro dev` only: EmDash's inline editor (Edit mode) loads tiptap directly, while @emdash-cms/admin ships

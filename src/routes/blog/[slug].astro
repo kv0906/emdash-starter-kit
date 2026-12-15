@@ -16,9 +16,11 @@ if (!slug) return Astro.rewrite("/404");
 const { entry: realPost, error, cacheHint } = await getEmDashEntry("posts", slug);
 if (error) throw error;
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
-if (!realPost) return Astro.rewrite("/404");
 const stress = await stressData(Astro.url);
-const post = stress?.post(realPost) ?? realPost;
+// Stress fixtures link to posts that do not exist in the CMS; render those from the fixture itself.
+const basePost = realPost ?? stress?.posts.find((p) => p.data.slug === slug);
+if (!basePost) return Astro.rewrite("/404");
+const post = stress?.post(basePost) ?? basePost;
 
 const settings = await getSiteSettingsWithCacheHint();
 if (Astro.cache?.enabled) Astro.cache.set(settings.cacheHint);
