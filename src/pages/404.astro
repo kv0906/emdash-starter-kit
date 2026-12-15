@@ -1,0 +1,18 @@
+---
+import site from "../../site.config.mjs";
+import Base, { safeHref } from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { getBlock } from "../utils/blocks";
+
+const { ui } = site;
+const page = await getBlock("not-found", Astro.cache);
+const title = page?.data.title || ui.notFoundTitle;
+---
+
+<Base title={title}>
+	<PageIntro title={title} lead={page?.data.body || ui.notFoundLead} edit={page?.edit}>
+		<a class="tap-link" href={safeHref(page?.data.button_url) || "/"} {...page?.edit.button_label}>
+			{page?.data.button_label || ui.backHome}
+		</a>
+	</PageIntro>
+</Base>

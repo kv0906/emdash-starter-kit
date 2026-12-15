@@ -1,0 +1,33 @@
+---
+import { Image } from "emdash/ui";
+import site from "../../site.config.mjs";
+import type { BlogPost } from "../utils/blog";
+import { paths } from "../utils/links";
+
+interface Props {
+	posts: BlogPost[];
+	placement: "home" | "listing" | "related";
+}
+const { posts, placement } = Astro.props;
+const Heading = placement === "listing" ? "h2" : "h3";
+---
+
+<ul class:list={["post-list", { reveal: placement === "home" }]}>
+	{posts.map((post, index) => (
+		<li>
+			<a href={paths.post(post.id)} class="post-card">
+				{post.data.featured_image && (
+					<div class="post-thumb">
+						<Image image={post.data.featured_image} priority={placement === "listing" && index === 0} sizes="(min-width: 900px) 344px, (min-width: 600px) 46vw, 100vw" />
+					</div>
+				)}
+				{((placement === "home" && post.data.featured_home) || (placement === "listing" && post.data.featured_listing)) && (
+					<span class="eyebrow">{site.ui.featured}</span>
+				)}
+				<Heading {...post.edit.title}>{post.data.title}</Heading>
+			</a>
+			{post.data.author_name && <small {...post.edit.author_name}>{post.data.author_name}</small>}
+			{post.data.excerpt && <p class="muted" {...post.edit.excerpt}>{post.data.excerpt}</p>}
+		</li>
+	))}
+</ul>

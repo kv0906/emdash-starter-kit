@@ -1,0 +1,17 @@
+<svg viewBox="1030 270 110 170" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <path pathLength="1" d="M1030 362H1140" />
+  <g id="sprout">
+    <path pathLength="1" d="M1086 362V331C1086 322 1090 316 1096 311" />
+    <path pathLength="1" d="M1096 311C1092 294 1108 282 1127 282C1126 302 1114 315 1096 311Z" />
+    <path pathLength="1" d="M1086 338C1082 331 1077 327 1071 324" />
+    <path pathLength="1" d="M1071 324C1054 328 1042 317 1040 299C1058 298 1073 307 1071 324Z" />
+  </g>
+  <g id="roots">
+    <path pathLength="1" d="M1086 362C1086 375 1082 386 1085 397C1088 408 1085 421 1081 432" />
+    <path pathLength="1" d="M1085 375C1076 381 1067 383 1061 391C1056 398 1050 403 1041 406" />
+    <path pathLength="1" d="M1061 391C1051 389 1043 392 1035 396" />
+    <path pathLength="1" d="M1085 388C1094 390 1101 397 1108 400C1116 403 1124 402 1132 408" />
+    <path pathLength="1" d="M1108 400C1109 408 1114 414 1119 418" />
+    <path pathLength="1" d="M1087 410C1079 411 1074 417 1070 423" />
+  </g>
+</svg>

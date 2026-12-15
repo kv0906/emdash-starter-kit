@@ -1,0 +1,41 @@
+---
+/**
+ * "Iceberg" diagram on an accent band: the first list item is what shows above ground (a small sprout),
+ * the following items are the roots underneath. Roots draw themselves on scroll, labels appear in turn.
+ * Desktop: roots fan out from the base to each label column. Mobile: one tap root down the left, each label a branch.
+ */
+interface Props {
+	items: string[];
+}
+const [top, ...roots] = Astro.props.items;
+const n = roots.length;
+// viewBox 1000 × 140 stretches horizontally (preserveAspectRatio="none"); non-scaling-stroke keeps the line weight.
+const tips = roots.map((_, i) => ((i + 0.5) / n) * 1000);
+const paths = tips.flatMap((x) => {
+	// A rootlet grows outwards from the middle of each main root (the midpoint of its curve).
+	const out = x < 500 ? -1 : 1;
+	const mx = 250 + x / 2;
+	return [`M500 0C500 60 ${x} 60 ${x} 140`, `M${mx} 62q${out * 30} 6 ${out * 50} 30`];
+});
+---
+
+<div class="roots" style={`--n:${n}`}>
+	<p class="roots-top" data-reveal>
+		<span>{top}</span>
+		<svg class="roots-sprout draw" data-reveal viewBox="1036 278 96 86" aria-hidden="true">
+			<path pathLength="1" d="M1086 362V331C1086 322 1090 316 1096 311" />
+			<path pathLength="1" d="M1096 311C1092 294 1108 282 1127 282C1126 302 1114 315 1096 311Z" />
+			<path pathLength="1" d="M1086 338C1082 331 1077 327 1071 324" />
+			<path pathLength="1" d="M1071 324C1054 328 1042 317 1040 299C1058 298 1073 307 1071 324Z" />
+		</svg>
+	</p>
+	<div class="roots-soil">
+		<svg class="roots-lines draw" data-reveal viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+			<path class="roots-tap" pathLength="1" d="M500 0C497 40 504 90 500 140" />
+			{paths.map((d) => <path pathLength="1" d={d} />)}
+		</svg>
+		<ul class="roots-list" data-reveal>
+			{roots.map((t, i) => <li style={`--i:${i}`}>{t}</li>)}
+		</ul>
+	</div>
+</div>

@@ -1,0 +1,77 @@
+---
+import { getEditMeta } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import { getBlock, listItems } from "../utils/blocks";
+import { stressData } from "../utils/data-mode";
+import mirror from "../assets/icons/mirror.svg?raw";
+import compass from "../assets/icons/compass.svg?raw";
+import doorway from "../assets/icons/doorway.svg?raw";
+import notebook from "../assets/icons/notebook.svg?raw";
+import conversation from "../assets/icons/conversation.svg?raw";
+
+interface Props { title?: string | null }
+// Keys are the options of the "symbol" select in the blocks collection (seed/seed.json). Add an icon: drop a line-art
+// SVG (stroke="currentColor", pathLength="1" on each shape so it draws on) in src/assets/icons and list it in both places.
+const icons = { Mirror: mirror, Compass: compass, Doorway: doorway, Notebook: notebook, Conversation: conversation };
+const realBlock = await getBlock("pillars", Astro.cache);
+const block = realBlock && ((await stressData(Astro.url))?.blocks["pillars"] ?? realBlock);
+const pillars = block?.data.symbols?.map(p => ({label:p.title, icon:icons[p.symbol ?? "Mirror"], photo:p.photo}))
+	?? listItems(block?.data.items).map((label, i) => ({ label, icon: Object.values(icons)[i % Object.keys(icons).length], photo:null }));
+---
+
+{block && pillars.length > 0 && (
+<section class="container pillars">
+	<h2 class="reveal" {...block.edit.title}>{Astro.props.title || block.data.title}</h2>
+	{/* Edit mode: the list is the inline editor, one pillar per line; leave Edit mode to see the icons again */}
+	{!block.data.symbols && getEditMeta(block.data.items) ? (
+		<div class="prose page-body">
+			<PortableText value={block.data.items} />
+		</div>
+	) : (
+	<ul>
+		{
+			pillars.map((p) => (
+				<li>
+					{p.photo ? <span class="pillar-icon" data-reveal aria-hidden="true"><Image image={p.photo} alt="" /></span>
+						: <span class="pillar-icon draw" data-reveal aria-hidden="true" set:html={p.icon} />}
+					<span>{p.label}</span>
+				</li>
+			))
+		}
+	</ul>
+	)}
+</section>
+)}
+
+<script>
+	// Icons "come alive" (class .is-playing, keyframes in global.css): hovering a pillar replays it.
+	// Touch devices have no hover: play once when the icon has finished drawing. Reduced motion: never.
+	const items = [...document.querySelectorAll<HTMLElement>(".pillars li")];
+	if (items.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		const play = (icon: HTMLElement) => {
+			icon.classList.remove("is-playing");
+			void icon.offsetWidth; // removing and re-adding the class in one frame does not restart the animation
+			icon.classList.add("is-playing");
+		};
+		if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+			for (const li of items) {
+				const icon = li.querySelector<HTMLElement>(".pillar-icon")!;
+				li.addEventListener("mouseenter", () => play(icon));
+			}
+		} else {
+			// The draw-on runs 1.4s and later icons start up to 0.15s later (global.css): wait for it to finish.
+			const io = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (!e.isIntersecting) continue;
+						io.unobserve(e.target);
+						const i = items.indexOf(e.target.closest("li")!);
+						setTimeout(() => play(e.target as HTMLElement), 1500 + i * 150);
+					}
+				},
+				{ rootMargin: "0px 0px -10% 0px" },
+			);
+			for (const li of items) io.observe(li.querySelector(".pillar-icon")!);
+		}
+	}
+</script>

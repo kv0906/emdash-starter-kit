@@ -1,0 +1,14 @@
+<svg viewBox="106.1 136.6 1030.8 1030.8" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="application-path" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M269 1020C326 985 387 985 449 978C530 970 594 938 613 876" />
+    <path pathLength="1" d="M597 807C548 776 537 747 562 703C592 652 645 626 712 623" />
+    <path pathLength="1" d="M779 621C865 614 918 559 918 489" />
+    <g class="m-dot"><circle pathLength="1" cx="234" cy="1032" r="36" /></g>
+    <g class="m-dot"><circle pathLength="1" cx="618" cy="840" r="34" /></g>
+    <g class="m-dot"><circle pathLength="1" cx="745" cy="623" r="33" /></g>
+  </g>
+  <g id="open-doorway" class="m-door" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" d="M918 489H851V236H1045V519L942 479V285L1045 236" />
+    <circle pathLength="1" cx="974" cy="385" r="10" />
+  </g>
+</svg>

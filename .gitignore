@@ -1,0 +1,22 @@
+node_modules
+dist
+.astro
+.emdash/
+uploads
+data.db
+data.db-*
+.wrangler
+
+# Environment / Wrangler secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Amp
+.amp/
+
+# Third-party skill (40 MB of sample photos), pinned in skills-lock.json.
+# Reinstall with: npx skills add Leonxlnx/taste-skill
+.agents/skills/design-taste-frontend/

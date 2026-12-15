@@ -1,0 +1,40 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "starter-site",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"d1_databases": [
+		{
+			// Placeholder ID: `pnpm init:client` writes the names; paste the ID printed by `wrangler d1 create`.
+			"binding": "DB",
+			"database_name": "starter-site",
+			"database_id": "00000000-0000-0000-0000-000000000000",
+		},
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "starter-site-media",
+		},
+	],
+	// Co-editing rooms, one Durable Object per entry being edited
+	"durable_objects": {
+		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+	},
+	"exports": {
+		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+	},
+	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
+	// "worker_loaders": [{ "binding": "LOADER" }],
+	// Public values. Replace TURNSTILE_SITE_KEY (Cloudflare test key below) and set
+	// CF_ANALYTICS_TOKEN (Web Analytics) before launch.
+	"vars": {
+		"TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+		"CF_ANALYTICS_TOKEN": "",
+	},
+	// General maintenance cron trigger
+	"triggers": {
+		"crons": ["* * * * *"],
+	},
+}

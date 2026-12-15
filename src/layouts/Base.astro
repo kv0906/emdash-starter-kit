@@ -1,0 +1,368 @@
+---
+import { getEmDashCollection, getMenuWithCacheHint, getSiteSettingsWithCacheHint, type MenuItem } from "emdash";
+import { getBlock, listItems } from "../utils/blocks";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { Font } from "astro:assets";
+import { Briefcase, Camera, Globe, Mail, Menu, MessageCircle, Phone, Users, X } from "@lucide/astro";
+import { env } from "cloudflare:workers";
+import site from "../../site.config.mjs";
+import { paths } from "../utils/links";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { stressData } from "../utils/data-mode";
+import DataToggle from "../components/DataToggle.astro";
+import ogDefault from "../assets/og-default.jpg";
+import "../styles/global.css";
+
+interface Props {
+	/** Page title without the site name (Base appends "— site name"). With getSeoMeta, pass seo.ogTitle, not seo.title. */
+	title: string;
+	/** og:title when it differs from title (home page: the hero headline). Defaults to title. */
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	articleMeta?: { publishedTime?: string; modifiedTime?: string };
+	/** Pass content reference for plugin page contributions on content pages */
+	content?: { collection: string; id: string; slug?: string | null };
+}
+
+const { title, pageTitle, description, image, canonical, content, articleMeta } =
+	Astro.props;
+const { ui, fonts } = site;
+const weights = (family: { weights: number[] }) => family.weights.map((weight) => ({ weight, style: "normal" as const }));
+const analyticsToken = env.CF_ANALYTICS_TOKEN ?? "";
+const [settingsResult, primaryMenu, footerMenu, realNavCta, contacts, cookie] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+	getMenuWithCacheHint("footer"),
+	getBlock("nav-cta", Astro.cache),
+	getEmDashCollection("contacts", { orderBy: { position: "asc" } }),
+	analyticsToken ? getBlock("cookie", Astro.cache) : null,
+]);
+if (Astro.cache?.enabled) {
+	Astro.cache.set(settingsResult.cacheHint);
+	Astro.cache.set(primaryMenu.cacheHint);
+	Astro.cache.set(footerMenu.cacheHint);
+	Astro.cache.set(contacts.cacheHint);
+}
+const stress = await stressData(Astro.url);
+
+const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
+	stress?.site ?? settingsResult.data,
+);
+const logo = safeHref(siteLogo?.url);
+const favicon = safeHref(settingsResult.data?.favicon?.url);
+const fullTitle = title === siteTitle ? title : `${title} — ${siteTitle}`;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: articleMeta ? "article" : "website",
+	articleMeta,
+	title: fullTitle,
+	pageTitle: pageTitle ?? title,
+	description: description ?? siteTagline,
+	// Routes without an EmDash canonical: use the current URL without its query.
+	canonical: canonical ?? new URL(Astro.url.pathname, Astro.url.origin).href,
+	// Default share image for pages without their own (src/assets/og-default.jpg).
+	image: image ?? new URL(ogDefault.src, Astro.url.origin).href,
+	content,
+	siteName: siteTitle,
+});
+
+export function safeHref(value: unknown) {
+	const href = typeof value === "string" ? value.trim() : "";
+	if (!href || /[\\\x00-\x1f]/.test(href) || href.startsWith("//")) return;
+	if (/^[/#?]/.test(href)) return href;
+	if (/^(https?:\/\/|mailto:|tel:)\S/i.test(href) && URL.canParse(href)) return href;
+}
+
+function links(items: MenuItem[]): MenuItem[] {
+	return items.flatMap((item) => [item, ...links(item.children)]);
+}
+
+function menuAttributes(item: MenuItem) {
+	const href = safeHref(item.url);
+	return {
+		href,
+		title: item.titleAttr,
+		target: href ? item.target : undefined,
+		"aria-current": href === Astro.url.pathname ? "page" as const : undefined,
+	};
+}
+
+const nav = stress?.menus.primary ?? primaryMenu.data?.items ?? [];
+const footerLinks = links(stress?.menus.footer ?? footerMenu.data?.items ?? []);
+const navCta = stress?.blocks["nav-cta"] ?? realNavCta;
+const [denied, granted] = listItems(cookie?.data.items);
+// Keys are the options of the "channel" select in the contacts collection (seed/seed.json).
+const icons = new Map([
+	["Email", Mail], ["Phone", Phone], ["Facebook", Users], ["Chat", MessageCircle],
+	["Instagram", Camera], ["LinkedIn", Briefcase], ["Website", Globe],
+]);
+const contactLinks = contacts.entries.flatMap(({ data, edit }) => {
+	const href = safeHref(data.link);
+	const Icon = icons.get(String(data.channel)) ?? Globe;
+	return href && typeof data.title === "string" && data.title.trim() ? [{ href, Icon, title: data.title, edit }] : [];
+});
+---
+
+<!doctype html>
+<html lang={site.locale}>
+	<head>
+		<meta charset="UTF-8" />
+		{/* viewport-fit=cover: landscape phones paint the background under the notch; global.css insets text with env(safe-area-inset-*) */}
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<title>{fullTitle}</title>
+		{!favicon && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+		<meta name="theme-color" content={site.themeColor} />
+		{/* Light theme only: stops forced dark mode in Chrome/Samsung from inverting the artwork. Remove when you add a dark theme. */}
+		<meta name="color-scheme" content="only light" />
+		<script is:inline>
+			document.documentElement.classList.add("js");
+			// If the motion script at the end of the page never runs (network or JS error), drop the waiting state after 3 seconds so content always shows.
+			setTimeout(() => document.documentElement.dataset.motion || document.documentElement.classList.remove("js"), 3000);
+		</script>
+		<slot name="preload" />
+		<Font cssVariable="--font-display" preload={weights(fonts.display)} />
+		{/* Preload every upright body weight (text; buttons and form labels; small headings): all are on the first screen.
+		    Without them the header button changes width when the font arrives after first paint. Italics load on demand. */}
+		<Font cssVariable="--font-body" preload={weights(fonts.body)} />
+		<EmDashHead page={pageCtx} />
+	</head>
+	<body>
+		<EmDashBodyStart page={pageCtx} />
+
+		<header class="site-header">
+			<div class="container header-inner">
+				<a href="/" class="brand">
+					{logo ? <img src={logo} alt={siteLogo?.alt || siteTitle} width="144" height="40" /> : siteTitle}
+				</a>
+				<button
+					type="button"
+					class="nav-toggle"
+					aria-expanded="false"
+					aria-controls="site-nav"
+					aria-label={ui.openMenu}
+					data-label-open={ui.openMenu}
+					data-label-close={ui.closeMenu}
+					data-nav-toggle
+				>
+					<Menu class="icon-open" size={24} stroke-width={1.75} aria-hidden="true" />
+					<X class="icon-close" size={24} stroke-width={1.75} aria-hidden="true" />
+				</button>
+				<nav id="site-nav" class="site-nav" aria-label={ui.mainNav}>
+					{
+						nav.map((item) => item.children.length ? (
+							<div class="nav-group">
+								<a {...menuAttributes(item)}>{item.label}</a>
+								<details name="subnav">
+									<summary aria-label={item.label} />
+									<div class="subnav">
+										{links(item.children).map((child) => <a {...menuAttributes(child)}>{child.label}</a>)}
+									</div>
+								</details>
+							</div>
+						) : <a {...menuAttributes(item)}>{item.label}</a>)
+					}
+					{navCta?.data.button_label && (
+						<a href={safeHref(navCta.data.button_url) || paths.inquiry} class="button nav-cta" {...navCta.edit.button_label}>
+							{navCta.data.button_label}
+						</a>
+					)}
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="container footer-inner">
+				<p class="brand">{siteTitle}</p>
+				{siteTagline && <p>{siteTagline}</p>}
+				{contactLinks.length > 0 && (
+					<p class="footer-links">
+						{contactLinks.map(({ href, Icon, title, edit }) => (
+							<a href={href}><Icon size={16} aria-hidden="true" /> <span {...edit.title}>{title}</span></a>
+						))}
+					</p>
+				)}
+				{(footerLinks.length > 0 || analyticsToken) && (
+					<p class="footer-links">
+						{footerLinks.map((item) => <a {...menuAttributes(item)}>{item.label}</a>)}
+						{
+							analyticsToken && (
+								<button type="button" class="link-button" data-cookie-settings>
+									{cookie?.data.title || ui.cookieSettings}
+								</button>
+							)
+						}
+					</p>
+				)}
+			</div>
+		</footer>
+
+		<div class="cookie-banner" data-cookie-banner hidden>
+			<p>
+				{cookie?.data.body || ui.cookieNotice}{" "}
+				<a href={safeHref(cookie?.data.button_url) || paths.privacy}>{cookie?.data.button_label || ui.cookiePolicy}</a>.
+			</p>
+			<div class="cookie-actions">
+				<button type="button" class="button button-secondary" data-cookie-choice="denied">
+					{denied || ui.cookieDeny}
+				</button>
+				<button type="button" class="button" data-cookie-choice="granted">
+					{granted || ui.cookieAccept}
+				</button>
+			</div>
+		</div>
+
+		<script is:inline define:vars={{ analyticsToken, consentKey: site.consentKey }}>
+			(() => {
+				// No analytics configured: nothing to consent to, keep the banner hidden.
+				if (!analyticsToken) return;
+				const KEY = consentKey;
+				const banner = document.querySelector("[data-cookie-banner]");
+				const loadAnalytics = () => {
+					if (!analyticsToken || document.querySelector("script[data-cf-beacon]")) return;
+					const s = document.createElement("script");
+					s.defer = true;
+					s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+					s.dataset.cfBeacon = JSON.stringify({ token: analyticsToken });
+					document.head.appendChild(s);
+				};
+				const apply = (choice) => {
+					banner.hidden = choice === "granted" || choice === "denied";
+					if (choice === "granted") loadAnalytics();
+				};
+				apply(localStorage.getItem(KEY));
+				document.querySelectorAll("[data-cookie-choice]").forEach((btn) =>
+					btn.addEventListener("click", () => {
+						localStorage.setItem(KEY, btn.dataset.cookieChoice);
+						apply(btn.dataset.cookieChoice);
+					}),
+				);
+				document.querySelector("[data-cookie-settings]")?.addEventListener("click", () => {
+					banner.hidden = false;
+				});
+			})();
+		</script>
+
+		<script>
+			// Fade in .reveal and draw .draw strokes once, when scrolled into view. With reduced motion everything shows at once.
+			const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+			const io = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (!e.isIntersecting) continue;
+						e.target.classList.add("is-visible");
+						io.unobserve(e.target);
+					}
+				},
+				{ rootMargin: "0px 0px -10% 0px" },
+			);
+			document
+				.querySelectorAll(".reveal, [data-reveal]")
+				.forEach((el) => (reduceMotion ? el.classList.add("is-visible") : io.observe(el)));
+
+			// Transparent header over the hero: gets its background back after scrolling.
+			const header = document.querySelector<HTMLElement>(".site-header")!;
+			const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 8);
+			addEventListener("scroll", onScroll, { passive: true });
+			addEventListener("pageshow", onScroll);
+
+			// Mobile menu: the button opens and closes it, Esc closes it and returns focus to the button.
+			const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]")!;
+			const setOpen = (open: boolean) => {
+				toggle.setAttribute("aria-expanded", String(open));
+				toggle.setAttribute("aria-label", (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen)!);
+			};
+			toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+			// Tapping an item closes the menu: an in-page anchor link is not left covered by it, and Back does not restore the page with the menu open.
+			const nav = document.getElementById("site-nav")!;
+			const submenu = () => nav.querySelector<HTMLDetailsElement>("details[open]");
+			document.addEventListener("click", (e) => {
+				if (!(e.target instanceof Element)) return;
+				if (e.target.closest("#site-nav a[href]")) setOpen(false);
+				if (!e.target.closest("#site-nav summary")) submenu()?.removeAttribute("open");
+			});
+			nav.addEventListener("focusout", (e) => {
+				const open = submenu();
+				if (open && e.relatedTarget instanceof Node && !open.contains(e.relatedTarget)) open.open = false;
+			});
+			document.addEventListener("keydown", (e) => {
+				if (e.key !== "Escape") return;
+				const open = submenu();
+				if (open) {
+					open.open = false;
+					open.querySelector("summary")?.focus();
+					return;
+				}
+				if (toggle.getAttribute("aria-expanded") !== "true") return;
+				setOpen(false);
+				toggle.focus();
+			});
+
+			// Tell the 3-second timer in <head> that this script ran to the end.
+			document.documentElement.dataset.motion = "ready";
+		</script>
+
+		{import.meta.env.DEV && <DataToggle />}
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>
+
+<style>
+	.brand img {
+		display: block;
+		max-width: 100%;
+		object-fit: contain;
+		object-position: left;
+	}
+
+	.nav-group {
+		position: relative;
+		padding-right: 44px;
+		overflow-wrap: anywhere;
+	}
+
+	.nav-group > a {
+		display: block;
+	}
+
+	.nav-group summary {
+		position: absolute;
+		right: 0;
+		top: 0;
+		width: 44px;
+		line-height: 44px;
+		text-align: center;
+		cursor: pointer;
+	}
+
+	.subnav {
+		display: grid;
+		padding-left: var(--space-3);
+	}
+
+	@media (min-width: 1024px) {
+		.nav-group:first-child { margin-left: auto; }
+		.nav-group summary { top: calc(50% - 22px); }
+		.subnav {
+			position: absolute;
+			top: calc(100% + 0.5rem);
+			right: 0;
+			width: 15rem;
+			max-height: 60dvh;
+			overflow-y: auto;
+			padding: var(--space-2);
+			background: var(--color-bg);
+			border: 1px solid var(--color-line);
+			border-radius: var(--radius);
+		}
+		.subnav a { white-space: normal; }
+	}
+</style>

@@ -1,0 +1,14 @@
+<svg viewBox="19.8 20.8 1214.4 1214.4" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+  <g id="compass">
+    <circle pathLength="1" cx="627" cy="726" r="398" />
+    <circle pathLength="1" cx="627" cy="202" r="70" />
+    <path pathLength="1" d="M627 272V328" />
+    <g id="direction-marks">
+      <path pathLength="1" d="M627 385V434M627 1023V1074M280 726H341M913 726H974" />
+    </g>
+    <g id="leaf-needle" class="m-needle">
+      <path pathLength="1" d="M627 482C587 550 513 641 513 724C513 801 558 856 627 889C696 856 741 801 741 724C741 641 667 550 627 482Z" />
+      <path pathLength="1" d="M627 510V951M565 653C589 668 609 688 627 714C645 688 665 668 689 653M557 751C583 764 608 786 627 811C646 786 671 764 697 751" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,101 @@
+---
+import { getEmDashCollection, getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettingsWithCacheHint, sanitizeHref } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import site from "../../../site.config.mjs";
+import { paths } from "../../utils/links";
+import Base from "../../layouts/Base.astro";
+import PostCards from "../../components/PostCards.astro";
+import { postLimit } from "../../utils/blog";
+import { resolveStarterSiteIdentity } from "../../utils/site-identity";
+import { getBlock } from "../../utils/blocks";
+import { stressData } from "../../utils/data-mode";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: realPost, error, cacheHint } = await getEmDashEntry("posts", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const stress = await stressData(Astro.url);
+// Stress fixtures link to posts that do not exist in the CMS; render those from the fixture itself.
+const basePost = realPost ?? stress?.posts.find((p) => p.data.slug === slug);
+if (!basePost) return Astro.rewrite("/404");
+const post = stress?.post(basePost) ?? basePost;
+
+const settings = await getSiteSettingsWithCacheHint();
+if (Astro.cache?.enabled) Astro.cache.set(settings.cacheHint);
+const { siteTitle } = resolveStarterSiteIdentity(settings.data);
+const seo = getSeoMeta(post, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	defaultOgImage: post.data.featured_image?.src ? new URL(post.data.featured_image.src, Astro.url).href : undefined,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+});
+const categories = post.data.terms?.category ?? [];
+const [realSignup, related] = await Promise.all([
+	getBlock("post-cta", Astro.cache),
+	getBlock("related-posts", Astro.cache),
+]);
+const signup = realSignup && (stress?.blocks["nav-cta"] ?? realSignup);
+const limit = postLimit(related?.data.post_limit, 3);
+const result = related && categories.length ? await getEmDashCollection("posts", {
+	status: "published",
+	where: { category: categories.map((term) => term.slug) },
+	orderBy: { published_at: "desc" },
+	limit: limit + 1,
+}) : null;
+if (result?.error) throw result.error;
+if (result && Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+const posts = (stress?.posts ?? result?.entries ?? []).filter(({ data }) => data.id !== post.data.id).slice(0, limit);
+---
+
+<Base
+	title={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	image={seo.ogImage}
+	articleMeta={{ publishedTime: post.data.publishedAt?.toISOString(), modifiedTime: post.data.updatedAt?.toISOString() }}
+	content={{ collection: "posts", id: post.data.id, slug }}
+>
+	<article class="container prose post">
+		<p class="eyebrow">{categories.map((c) => c.label).join(" · ") || site.ui.blogTitle}</p>
+		<h1 {...post.edit.title}>{post.data.title}</h1>
+		{post.data.author_name && <p class="muted" {...post.edit.author_name}>{post.data.author_name}</p>}
+		{
+			post.data.publishedAt && (
+				<p class="muted">
+					<time datetime={post.data.publishedAt.toISOString()}>
+						{post.data.publishedAt.toLocaleDateString(site.locale, {
+							year: "numeric",
+							month: "long",
+							day: "numeric",
+						})}
+					</time>
+				</p>
+			)
+		}
+		{
+			post.data.featured_image && (
+				<div class="post-cover" {...post.edit.featured_image}>
+					<Image image={post.data.featured_image} priority />
+				</div>
+			)
+		}
+		<div class="page-body">
+			<PortableText value={post.data.content} />
+		</div>
+	</article>
+	{
+		signup?.data.button_label && (
+			<section class="container">
+				<a class="button" href={sanitizeHref(signup.data.button_url || paths.inquiry)} {...signup.edit.button_label}>{signup.data.button_label}</a>
+			</section>
+		)
+	}
+	{related && posts.length > 0 && (
+		<section class="container">
+			<h2 {...related.edit.title}>{related.data.title}</h2>
+			<PostCards posts={posts} placement="related" />
+		</section>
+	)}
+</Base>

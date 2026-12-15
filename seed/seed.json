@@ -1,0 +1,3689 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Starter",
+		"description": "Neutral English demo content for the EmDash starter kit. Replace per client."
+	},
+	"settings": {
+		"title": "Starter Site",
+		"tagline": "Placeholder tagline: one sentence about what the client does and for whom."
+	},
+	"blockTypes": [
+		{
+			"slug": "article",
+			"label": "Main page content",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Internal note",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "feature",
+			"label": "Text and image",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Title",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Content",
+							"type": "portableText"
+						},
+						{
+							"slug": "photo",
+							"label": "Image",
+							"type": "image"
+						},
+						{
+							"slug": "button_label",
+							"label": "Button text",
+							"type": "string"
+						},
+						{
+							"slug": "button_url",
+							"label": "Link (for example /contact#inquiry)",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "quote",
+			"label": "Quote",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Quote",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "source",
+							"label": "Source",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "action",
+			"label": "Call to action",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Title",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Content",
+							"type": "portableText"
+						},
+						{
+							"slug": "button_label",
+							"label": "Button text",
+							"type": "string"
+						},
+						{
+							"slug": "button_url",
+							"label": "Link (for example /contact#inquiry)",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "team",
+			"label": "Team list",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Title",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Content",
+							"type": "portableText"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "services",
+			"label": "Services list",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Title",
+							"type": "string",
+							"required": true
+						},
+						{
+							"slug": "body",
+							"label": "Content",
+							"type": "portableText"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "stories",
+			"label": "Stories (timelines)",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Label before the number",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "pillars",
+			"label": "Pillars",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Alternative title",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "promo",
+			"label": "Promo card",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Alternative title",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "explore",
+			"label": "Explore menu",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Alternative title",
+							"type": "string"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "latest",
+			"label": "Latest posts",
+			"currentVersion": 1,
+			"versions": [
+				{
+					"version": 1,
+					"fields": [
+						{
+							"slug": "title",
+							"label": "Internal note",
+							"type": "string"
+						}
+					]
+				}
+			]
+		}
+	],
+	"collections": [
+		{
+			"slug": "blocks",
+			"label": "Content blocks",
+			"labelSingular": "Content block",
+			"description": "Shared copy that is not a page: header button, pillars, promo card, closing call to action, blog intro, 404, cookie banner. Keep the slugs.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 1,
+			"group": "Shared",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "eyebrow",
+					"label": "Small label above",
+					"type": "string"
+				},
+				{
+					"slug": "body",
+					"label": "Description",
+					"type": "text"
+				},
+				{
+					"slug": "items",
+					"label": "List (one item per line)",
+					"type": "portableText"
+				},
+				{
+					"slug": "button_label",
+					"label": "Button text",
+					"type": "string"
+				},
+				{
+					"slug": "button_url",
+					"label": "Button link",
+					"type": "string"
+				},
+				{
+					"slug": "illustration",
+					"label": "Illustration",
+					"type": "image"
+				},
+				{
+					"slug": "symbols",
+					"label": "Pillars: label and icon (replaces the plain list)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "title",
+								"label": "Title",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "symbol",
+								"label": "Icon",
+								"type": "select",
+								"options": [
+									"Mirror",
+									"Compass",
+									"Doorway",
+									"Notebook",
+									"Conversation"
+								]
+							},
+							{
+								"slug": "photo",
+								"label": "Image",
+								"type": "image"
+							}
+						]
+					}
+				},
+				{
+					"slug": "post_limit",
+					"label": "Number of posts shown (1–60)",
+					"type": "integer",
+					"validation": {
+						"min": 1,
+						"max": 60
+					}
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"seo"
+			],
+			"urlPattern": "/{slug}",
+			"sortOrder": 2,
+			"group": "Content",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "lead",
+					"label": "Lead paragraph",
+					"type": "text"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText"
+				},
+				{
+					"slug": "cover",
+					"label": "Cover image",
+					"type": "image"
+				},
+				{
+					"slug": "template",
+					"label": "Page template",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Standard",
+							"Team",
+							"Timeline",
+							"Layered hero"
+						]
+					}
+				},
+				{
+					"slug": "sections",
+					"label": "Layout: add and drag sections. Without a Main page content section, the content comes first.",
+					"type": "blocks",
+					"validation": {
+						"allowedTypes": [
+							"article",
+							"feature",
+							"quote",
+							"action",
+							"team",
+							"services",
+							"stories",
+							"pillars",
+							"promo",
+							"explore",
+							"latest"
+						]
+					}
+				},
+				{
+					"slug": "hide_cta",
+					"label": "Hide the closing call to action",
+					"type": "boolean"
+				},
+				{
+					"slug": "scene",
+					"label": "Hero: landscape scene, 16:9",
+					"type": "image"
+				},
+				{
+					"slug": "subject",
+					"label": "Hero: subject on a transparent background, 3:4",
+					"type": "image"
+				},
+				{
+					"slug": "foreground",
+					"label": "Hero: foreground on a transparent background, 3:1",
+					"type": "image"
+				}
+			]
+		},
+		{
+			"slug": "posts",
+			"label": "Posts",
+			"labelSingular": "Post",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"urlPattern": "/blog/{slug}",
+			"sortOrder": 3,
+			"group": "Content",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured image",
+					"type": "image"
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "author_name",
+					"label": "Author name",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "featured_home",
+					"label": "Featured on the home page",
+					"type": "boolean",
+					"defaultValue": false
+				},
+				{
+					"slug": "featured_listing",
+					"label": "Featured on the blog page",
+					"type": "boolean",
+					"defaultValue": false
+				}
+			]
+		},
+		{
+			"slug": "contacts",
+			"label": "Contact and social links",
+			"labelSingular": "Contact channel",
+			"description": "Shown in the footer.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 4,
+			"group": "Shared",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "position",
+					"label": "Order (lower numbers first)",
+					"type": "integer"
+				},
+				{
+					"slug": "link",
+					"label": "Link (https://, mailto: or tel:)",
+					"type": "string"
+				},
+				{
+					"slug": "channel",
+					"label": "Icon",
+					"type": "select",
+					"validation": {
+						"options": [
+							"Email",
+							"Phone",
+							"Facebook",
+							"Chat",
+							"Instagram",
+							"LinkedIn",
+							"Website"
+						]
+					}
+				}
+			]
+		},
+		{
+			"slug": "team",
+			"label": "Team",
+			"labelSingular": "Team member",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 5,
+			"group": "Content",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "role",
+					"label": "Role",
+					"type": "string"
+				},
+				{
+					"slug": "photo",
+					"label": "Photo",
+					"type": "image"
+				},
+				{
+					"slug": "body",
+					"label": "Bio",
+					"type": "portableText"
+				},
+				{
+					"slug": "link",
+					"label": "Profile link",
+					"type": "url"
+				},
+				{
+					"slug": "featured",
+					"label": "Featured member (large card)",
+					"type": "boolean"
+				},
+				{
+					"slug": "position",
+					"label": "Order (lower numbers first)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "services",
+			"label": "Services",
+			"labelSingular": "Service",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 6,
+			"group": "Content",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "photo",
+					"label": "Image",
+					"type": "image"
+				},
+				{
+					"slug": "body",
+					"label": "Content",
+					"type": "portableText"
+				},
+				{
+					"slug": "button_label",
+					"label": "Button text",
+					"type": "string"
+				},
+				{
+					"slug": "button_url",
+					"label": "Link (for example /contact#inquiry)",
+					"type": "string"
+				},
+				{
+					"slug": "position",
+					"label": "Order (lower numbers first)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "stories",
+			"label": "Stories",
+			"labelSingular": "Story",
+			"description": "Case studies shown as a scroll timeline.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 7,
+			"group": "Content",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "photo",
+					"label": "Image",
+					"type": "image"
+				},
+				{
+					"slug": "body",
+					"label": "Content",
+					"type": "portableText"
+				},
+				{
+					"slug": "steps",
+					"label": "Milestones",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "title",
+								"label": "Title",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "detail",
+								"label": "Description",
+								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "position",
+					"label": "Order (lower numbers first)",
+					"type": "integer"
+				}
+			]
+		},
+		{
+			"slug": "forms",
+			"label": "Forms",
+			"labelSingular": "Form",
+			"description": "Labels and messages of the contact form. Keep the slug “inquiry”.",
+			"supports": [
+				"drafts",
+				"revisions"
+			],
+			"sortOrder": 11,
+			"group": "Shared",
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "name_label",
+					"label": "Name",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "email_label",
+					"label": "Email",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "phone_label",
+					"label": "Phone",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "company_label",
+					"label": "Company",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "message_label",
+					"label": "Message",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "topic_prefix",
+					"label": "Before a topic passed in the link (?topic=)",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "consent_label",
+					"label": "Consent sentence, before the link",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "privacy_label",
+					"label": "Privacy link text",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "submit_label",
+					"label": "Submit button",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "sending",
+					"label": "While sending",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "success",
+					"label": "Saved",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "invalid",
+					"label": "Invalid data",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "incomplete",
+					"label": "Required field missing",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "consent_error",
+					"label": "Consent missing",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "verification_error",
+					"label": "Verification failed",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "send_error",
+					"label": "Sending failed",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "unavailable",
+					"label": "When the form is not connected yet",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "draft_label",
+					"label": "Draft button",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "draft_notice",
+					"label": "How to send the draft by hand",
+					"type": "string",
+					"required": true
+				},
+				{
+					"slug": "contact_email",
+					"label": "Contact email when the form cannot send (optional)",
+					"type": "string"
+				}
+			]
+		}
+	],
+	"defaultLocale": "en",
+	"taxonomies": [
+		{
+			"id": "tax:category",
+			"name": "category",
+			"label": "Topics",
+			"labelSingular": "Topic",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"id": "term:category:guides",
+					"slug": "guides",
+					"label": "Guides"
+				},
+				{
+					"id": "term:category:strategy",
+					"slug": "strategy",
+					"label": "Strategy"
+				},
+				{
+					"id": "term:category:news",
+					"slug": "news",
+					"label": "News"
+				}
+			]
+		},
+		{
+			"id": "tax:tag",
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			]
+		}
+	],
+	"menus": [
+		{
+			"id": "menu:footer",
+			"name": "footer",
+			"label": "Footer menu",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				},
+				{
+					"type": "custom",
+					"label": "Privacy policy",
+					"url": "/privacy"
+				}
+			]
+		},
+		{
+			"id": "menu:primary",
+			"name": "primary",
+			"label": "Main menu",
+			"items": [
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about"
+				},
+				{
+					"type": "custom",
+					"label": "Services",
+					"url": "/services"
+				},
+				{
+					"type": "custom",
+					"label": "Team",
+					"url": "/team"
+				},
+				{
+					"type": "custom",
+					"label": "Stories",
+					"url": "/stories"
+				},
+				{
+					"type": "custom",
+					"label": "Blog",
+					"url": "/blog"
+				},
+				{
+					"type": "custom",
+					"label": "Contact",
+					"url": "/contact"
+				}
+			]
+		},
+		{
+			"id": "menu:explore",
+			"name": "explore",
+			"label": "Home: Explore",
+			"items": [
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/about",
+					"titleAttr": "What we believe and how we work"
+				},
+				{
+					"type": "custom",
+					"label": "Services",
+					"url": "/services",
+					"titleAttr": "What we offer and what you get"
+				},
+				{
+					"type": "custom",
+					"label": "Team",
+					"url": "/team",
+					"titleAttr": "The people you will work with"
+				},
+				{
+					"type": "custom",
+					"label": "Stories",
+					"url": "/stories",
+					"titleAttr": "How projects went, step by step"
+				}
+			]
+		}
+	],
+	"widgetAreas": [],
+	"content": {
+		"blocks": [
+			{
+				"id": "blocks:home-hero",
+				"slug": "home-hero",
+				"status": "published",
+				"data": {
+					"title": "Home hero button",
+					"button_label": "Start a project",
+					"button_url": "/contact#inquiry"
+				}
+			},
+			{
+				"id": "blocks:nav-cta",
+				"slug": "nav-cta",
+				"status": "published",
+				"data": {
+					"title": "Header button",
+					"button_label": "Get in touch",
+					"button_url": "/contact#inquiry"
+				}
+			},
+			{
+				"id": "blocks:blog-intro",
+				"slug": "blog-intro",
+				"status": "published",
+				"data": {
+					"title": "Blog",
+					"eyebrow": "Blog / Resources",
+					"body": "Notes on strategy, design and running a website.",
+					"post_limit": 20
+				}
+			},
+			{
+				"id": "blocks:closing-cta",
+				"slug": "closing-cta",
+				"status": "published",
+				"data": {
+					"title": "Next step",
+					"body": "One conversation to understand what you need and see whether we are a good fit.",
+					"button_label": "Start a project",
+					"button_url": "/contact#inquiry"
+				}
+			},
+			{
+				"id": "blocks:latest-posts",
+				"slug": "latest-posts",
+				"status": "published",
+				"data": {
+					"title": "Latest posts",
+					"button_label": "View all posts",
+					"button_url": "/blog",
+					"post_limit": 3
+				}
+			},
+			{
+				"id": "blocks:explore",
+				"slug": "explore",
+				"status": "published",
+				"data": {
+					"title": "Explore",
+					"body": "The items shown here are edited in the menu “Home: Explore”."
+				}
+			},
+			{
+				"id": "blocks:promo",
+				"slug": "promo",
+				"status": "published",
+				"data": {
+					"title": "Not sure where to start?",
+					"eyebrow": "Two minutes",
+					"body": "Tell us where you are today and we will suggest a first step. No commitment.",
+					"button_label": "Tell us about your project",
+					"button_url": "/contact#inquiry"
+				}
+			},
+			{
+				"id": "blocks:pillars",
+				"slug": "pillars",
+				"status": "published",
+				"data": {
+					"title": "How we work",
+					"symbols": [
+						{
+							"title": "Understand",
+							"symbol": "Mirror"
+						},
+						{
+							"title": "Set direction",
+							"symbol": "Compass"
+						},
+						{
+							"title": "Open doors",
+							"symbol": "Doorway"
+						},
+						{
+							"title": "Tell the story",
+							"symbol": "Notebook"
+						},
+						{
+							"title": "Work together",
+							"symbol": "Conversation"
+						}
+					]
+				}
+			},
+			{
+				"id": "blocks:not-found",
+				"slug": "not-found",
+				"status": "published",
+				"data": {
+					"title": "Page not found",
+					"body": "The page you are looking for does not exist.",
+					"button_label": "Back to home",
+					"button_url": "/"
+				}
+			},
+			{
+				"id": "blocks:cookie",
+				"slug": "cookie",
+				"status": "published",
+				"data": {
+					"title": "Cookie settings",
+					"body": "We use analytics to understand how this website is used. See our",
+					"button_label": "privacy policy",
+					"button_url": "/privacy",
+					"items": [
+						{
+							"_type": "block",
+							"_key": "k001",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k000",
+									"text": "Decline",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k003",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k002",
+									"text": "Accept",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "blocks:related-posts",
+				"slug": "related-posts",
+				"status": "published",
+				"data": {
+					"title": "Related posts",
+					"post_limit": 3
+				}
+			},
+			{
+				"id": "blocks:post-cta",
+				"slug": "post-cta",
+				"status": "published",
+				"data": {
+					"title": "Button at the end of a post",
+					"button_label": "Get in touch",
+					"button_url": "/contact#inquiry"
+				}
+			}
+		],
+		"pages": [
+			{
+				"id": "pages:home",
+				"slug": "home",
+				"status": "published",
+				"data": {
+					"title": "A calm foundation for your next website.",
+					"lead": "This is placeholder copy. Replace it in the admin with what the client does, who it is for and why it matters, in two sentences.",
+					"template": "Layered hero",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k005",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k004",
+									"text": "Who this is for",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k006",
+							"asset": {
+								"_ref": "placeholder-section-1",
+								"url": "/placeholders/section-1.webp"
+							},
+							"alt": "Placeholder illustration",
+							"width": 1600,
+							"height": 1200
+						},
+						{
+							"_type": "block",
+							"_key": "k008",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k007",
+									"text": "Which one sounds like you?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k010",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k009",
+									"text": "You have plenty to show, but it does not add up to one clear story yet.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k012",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k011",
+									"text": "You know what you want to say and need a place that says it well.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k015",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "cta",
+									"href": "/contact#inquiry"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k013",
+									"text": "Recognise yourself? ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k014",
+									"text": "Tell us about your project",
+									"marks": [
+										"cta"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k017",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k016",
+									"text": "What you take away",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k021",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k018",
+									"text": "A launch is one milestone. What lasts is ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k019",
+									"text": "a team that understands its own story",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k020",
+									"text": " and can keep telling it.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k023",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k022",
+									"text": "A finished website",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k025",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k024",
+									"text": "A clear message",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k027",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k026",
+									"text": "A team that can edit it",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k029",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k028",
+									"text": "A plan for what comes next",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k031",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k030",
+									"text": "What we are not",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k033",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k032",
+									"text": "Three things we choose not to do, and what we do instead.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k035",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k034",
+									"text": "One template for everyone → A design that starts from your content",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k037",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k036",
+									"text": "Writing your story for you → Questions and feedback until the story is yours",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k039",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k038",
+									"text": "Promises about results → A clear plan for each stage",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sections": [
+						{
+							"_type": "article",
+							"_version": 1,
+							"_key": "k040"
+						},
+						{
+							"_type": "pillars",
+							"_version": 1,
+							"_key": "k041"
+						},
+						{
+							"_type": "promo",
+							"_version": 1,
+							"_key": "k042"
+						},
+						{
+							"_type": "latest",
+							"_version": 1,
+							"_key": "k043"
+						},
+						{
+							"_type": "explore",
+							"_version": 1,
+							"_key": "k044"
+						}
+					]
+				}
+			},
+			{
+				"id": "pages:about",
+				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"lead": "Who we are, what we believe and how we work. Placeholder copy: replace it in the admin.",
+					"template": "Standard",
+					"cover": {
+						"provider": "external",
+						"id": "placeholder-cover-about",
+						"src": "/placeholders/cover-about.webp",
+						"alt": "Placeholder cover image",
+						"width": 1600,
+						"height": 1200,
+						"filename": "cover-about.webp",
+						"mimeType": "image/webp"
+					},
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k046",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k045",
+									"text": "Our story",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k048",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k047",
+									"text": "Start with the reason the company exists. Two short paragraphs are enough: where it began and what changed.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k050",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k049",
+									"text": "A section without an image renders as a single readable column.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k052",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k051",
+									"text": "What we believe",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k056",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k053",
+									"text": "Good work starts with ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k054",
+									"text": "understanding",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k055",
+									"text": ", not with decoration.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k058",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k057",
+									"text": "Three roles, one team",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k059",
+							"asset": {
+								"_ref": "placeholder-section-2",
+								"url": "/placeholders/section-2.webp"
+							},
+							"alt": "Placeholder illustration",
+							"width": 1600,
+							"height": 1200
+						},
+						{
+							"_type": "block",
+							"_key": "k061",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k060",
+									"text": "A section with an image renders text and image side by side, alternating sides.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k064",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k062",
+									"text": "Strategy.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k063",
+									"text": " What to say and to whom.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k067",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k065",
+									"text": "Design.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k066",
+									"text": " How it looks and reads.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k070",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k068",
+									"text": "Engineering.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k069",
+									"text": " How it is built and kept running.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k072",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k071",
+									"text": "How a project runs",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k074",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k073",
+									"text": "A numbered list renders as step cards.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k077",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k075",
+									"text": "Discover.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k076",
+									"text": " We map goals, audience and constraints together.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k080",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k078",
+									"text": "Shape.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k079",
+									"text": " We agree the structure and the message.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k083",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k081",
+									"text": "Build.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k082",
+									"text": " Design and build in short rounds, with your feedback.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k086",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k084",
+									"text": "Launch.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k085",
+									"text": " We go live and hand over.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k089",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k087",
+									"text": "Grow.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k088",
+									"text": " We review after launch and plan what comes next.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "pages:services",
+				"slug": "services",
+				"status": "published",
+				"data": {
+					"title": "Services",
+					"lead": "What we offer, who each option is for and what you get. Placeholder copy: replace it in the admin.",
+					"template": "Standard",
+					"cover": {
+						"provider": "external",
+						"id": "placeholder-cover-services",
+						"src": "/placeholders/cover-services.webp",
+						"alt": "Placeholder cover image",
+						"width": 1600,
+						"height": 1200,
+						"filename": "cover-services.webp",
+						"mimeType": "image/webp"
+					},
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k091",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k090",
+									"text": "What you get",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k092",
+							"asset": {
+								"_ref": "placeholder-section-3",
+								"url": "/placeholders/section-3.webp"
+							},
+							"alt": "Placeholder illustration",
+							"width": 1600,
+							"height": 1200
+						},
+						{
+							"_type": "block",
+							"_key": "k094",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k093",
+									"text": "A plan that fits your goals and budget.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k096",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k095",
+									"text": "One named contact from start to finish.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k098",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k097",
+									"text": "Regular check-ins and a written summary after each stage.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k100",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k099",
+									"text": "Everything handed over at the end.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k102",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k101",
+									"text": "How we work together",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k105",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k103",
+									"text": "You stay in charge of the decisions. ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k104",
+									"text": "We make them easier.",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k107",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k106",
+									"text": "Questions",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k109",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k108",
+									"text": "How long does a project take?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k111",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k110",
+									"text": "Each H3 in a section starts a card. Use them for FAQs, tiers or features.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k113",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k112",
+									"text": "What does it cost?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k115",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k114",
+									"text": "It depends on scope. We agree the details in the first conversation.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k117",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k116",
+									"text": "Can we start small?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k119",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k118",
+									"text": "Yes. Most clients begin with one focused piece of work.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sections": [
+						{
+							"_type": "services",
+							"_version": 1,
+							"_key": "k122",
+							"title": "Three ways to work with us",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k121",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k120",
+											"text": "Different starting points, one way of working.",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "article",
+							"_version": 1,
+							"_key": "k123"
+						}
+					]
+				}
+			},
+			{
+				"id": "pages:team",
+				"slug": "team",
+				"status": "published",
+				"data": {
+					"title": "Team",
+					"lead": "The people you will work with.",
+					"template": "Team",
+					"cover": {
+						"provider": "external",
+						"id": "placeholder-cover-team",
+						"src": "/placeholders/cover-team.webp",
+						"alt": "Placeholder cover image",
+						"width": 1600,
+						"height": 1200,
+						"filename": "cover-team.webp",
+						"mimeType": "image/webp"
+					},
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k125",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k124",
+									"text": "How we work",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k128",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k126",
+									"text": "One lead, start to finish.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k127",
+									"text": " You work with the same person throughout.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k131",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k129",
+									"text": "Specialists when needed.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k130",
+									"text": " Design, writing and engineering join at the right moment.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k134",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k132",
+									"text": "No surprises.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k133",
+									"text": " A short written update after every stage.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sections": [
+						{
+							"_type": "team",
+							"_version": 1,
+							"_key": "k137",
+							"title": "Who you will work with",
+							"body": [
+								{
+									"_type": "block",
+									"_key": "k136",
+									"style": "normal",
+									"markDefs": [],
+									"children": [
+										{
+											"_type": "span",
+											"_key": "k135",
+											"text": "Team members are entries in the Team collection. Mark one as featured for the large card.",
+											"marks": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"_type": "article",
+							"_version": 1,
+							"_key": "k138"
+						}
+					]
+				}
+			},
+			{
+				"id": "pages:stories",
+				"slug": "stories",
+				"status": "published",
+				"data": {
+					"title": "Stories",
+					"lead": "How projects went, step by step. Each story is a timeline that fills as you scroll.",
+					"template": "Timeline",
+					"cover": {
+						"provider": "external",
+						"id": "placeholder-cover-stories",
+						"src": "/placeholders/cover-stories.webp",
+						"alt": "Placeholder cover image",
+						"width": 1600,
+						"height": 1200,
+						"filename": "cover-stories.webp",
+						"mimeType": "image/webp"
+					},
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k140",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k139",
+									"text": "About these stories",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k142",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k141",
+									"text": "Both stories are illustrative placeholders. Replace them with real client work in the Stories collection.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"sections": [
+						{
+							"_type": "stories",
+							"_version": 1,
+							"_key": "k143",
+							"title": "Story"
+						},
+						{
+							"_type": "article",
+							"_version": 1,
+							"_key": "k144"
+						}
+					]
+				}
+			},
+			{
+				"id": "pages:contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Contact",
+					"lead": "Tell us a little about what you need. We reply within two working days.",
+					"template": "Standard",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k146",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k145",
+									"text": "What happens next",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k149",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k147",
+									"text": "You send the form.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k148",
+									"text": " A few basics are enough.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k152",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k150",
+									"text": "We reply.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k151",
+									"text": " Within two working days, by email or phone.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k155",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k153",
+									"text": "We talk.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k154",
+									"text": " A first conversation, with no commitment.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "pages:privacy",
+				"slug": "privacy",
+				"status": "published",
+				"data": {
+					"title": "Privacy policy",
+					"lead": "Placeholder. Replace this page with the client's reviewed privacy policy before launch.",
+					"template": "Standard",
+					"hide_cta": true,
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k157",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k156",
+									"text": "What data the contact form collects and why",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k159",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k158",
+									"text": "Where it is stored (Notion) and for how long",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k161",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k160",
+									"text": "Your rights over your data",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k163",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k162",
+									"text": "Analytics and cookies",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k165",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k164",
+									"text": "Who to contact about personal data",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "posts:welcome-to-your-new-site",
+				"slug": "welcome-to-your-new-site",
+				"status": "published",
+				"data": {
+					"title": "Welcome to your new site",
+					"featured_image": {
+						"provider": "external",
+						"id": "placeholder-post-1",
+						"src": "/placeholders/post-1.webp",
+						"alt": "Placeholder image",
+						"width": 1600,
+						"height": 1000,
+						"filename": "post-1.webp",
+						"mimeType": "image/webp"
+					},
+					"excerpt": "Where to edit pages, posts, menus and shared blocks in the admin. Start here.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k167",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k166",
+									"text": "This is a demo post. Everything you see on this site is edited in the EmDash admin at /_emdash/admin.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k169",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k168",
+									"text": "Pages",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k171",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k170",
+									"text": "Each page is one entry. Headings split the body into sections; images, quotes and lists decide the layout.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k173",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k172",
+									"text": "Shared blocks",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k175",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k174",
+									"text": "Buttons, the closing call to action and the blog intro live in Content blocks, so you change them once.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k177",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k176",
+									"text": "Menus",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k179",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k178",
+									"text": "Main menu: the header.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k181",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k180",
+									"text": "Footer menu: the footer links.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k183",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k182",
+									"text": "Home: Explore: the link list at the end of the home page.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"author_name": "Starter Team",
+					"featured_home": true,
+					"featured_listing": true
+				},
+				"taxonomies": {
+					"category": [
+						"guides"
+					]
+				}
+			},
+			{
+				"id": "posts:writing-for-the-page-layouts",
+				"slug": "writing-for-the-page-layouts",
+				"status": "published",
+				"data": {
+					"title": "Writing for the page layouts",
+					"featured_image": {
+						"provider": "external",
+						"id": "placeholder-post-2",
+						"src": "/placeholders/post-2.webp",
+						"alt": "Placeholder image",
+						"width": 1600,
+						"height": 1000,
+						"filename": "post-2.webp",
+						"mimeType": "image/webp"
+					},
+					"excerpt": "Headings, images, quotes and lists each change how a section renders. A short guide for editors.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k185",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k184",
+									"text": "You control the layout through content alone.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k187",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k186",
+									"text": "Sections",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k189",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k188",
+									"text": "Every H2 starts a new section. Add an image and the section becomes two columns.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k191",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k190",
+									"text": "Emphasis",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k195",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k192",
+									"text": "A Quote block turns the section into a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k193",
+									"text": "full-width band",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k194",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k197",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k196",
+									"text": "Lists",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k200",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k198",
+									"text": "Numbered lists",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k199",
+									"text": " become step cards.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k203",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k201",
+									"text": "Bulleted lists",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k202",
+									"text": " stay simple, or become a diagram on a band.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k206",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "number",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k204",
+									"text": "Lines with an arrow",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k205",
+									"text": " render as “old → new” rows.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"author_name": "Starter Team",
+					"featured_home": false,
+					"featured_listing": false
+				},
+				"taxonomies": {
+					"category": [
+						"guides"
+					]
+				}
+			},
+			{
+				"id": "posts:five-questions-before-a-redesign",
+				"slug": "five-questions-before-a-redesign",
+				"status": "published",
+				"data": {
+					"title": "Five questions before a redesign",
+					"featured_image": {
+						"provider": "external",
+						"id": "placeholder-post-3",
+						"src": "/placeholders/post-3.webp",
+						"alt": "Placeholder image",
+						"width": 1600,
+						"height": 1000,
+						"filename": "post-3.webp",
+						"mimeType": "image/webp"
+					},
+					"excerpt": "A redesign goes better when the team agrees on a few answers first.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k208",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k207",
+									"text": "Placeholder article. Replace it with the client's own writing.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k210",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k209",
+									"text": "Who is it for?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k212",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k211",
+									"text": "Name the audience before the features.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k214",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k213",
+									"text": "What should they do?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k216",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k215",
+									"text": "One primary action per page.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k218",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k217",
+									"text": "What can go?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k220",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k219",
+									"text": "Most sites get better by removing things.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"author_name": "Starter Team",
+					"featured_home": false,
+					"featured_listing": false
+				},
+				"taxonomies": {
+					"category": [
+						"strategy"
+					]
+				}
+			},
+			{
+				"id": "posts:what-we-learned-from-a-launch",
+				"slug": "what-we-learned-from-a-launch",
+				"status": "published",
+				"data": {
+					"title": "What we learned from a launch",
+					"featured_image": {
+						"provider": "external",
+						"id": "placeholder-post-1",
+						"src": "/placeholders/post-1.webp",
+						"alt": "Placeholder image",
+						"width": 1600,
+						"height": 1000,
+						"filename": "post-1.webp",
+						"mimeType": "image/webp"
+					},
+					"excerpt": "Notes from a recent project: what went well, and what we would change.",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k222",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k221",
+									"text": "Placeholder article. Replace it with the client's own writing.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k224",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k223",
+									"text": "What went well",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k226",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k225",
+									"text": "Content was ready before design started.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k228",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k227",
+									"text": "One person made the final call.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k230",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k229",
+									"text": "What we would change",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k232",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k231",
+									"text": "Start testing with real content earlier.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"author_name": "Starter Team",
+					"featured_home": false,
+					"featured_listing": false
+				},
+				"taxonomies": {
+					"category": [
+						"news"
+					]
+				}
+			}
+		],
+		"contacts": [
+			{
+				"id": "contacts:contact-1",
+				"slug": "contact-1",
+				"status": "published",
+				"data": {
+					"title": "hello@example.com",
+					"position": 1,
+					"link": "mailto:hello@example.com",
+					"channel": "Email"
+				}
+			},
+			{
+				"id": "contacts:contact-2",
+				"slug": "contact-2",
+				"status": "published",
+				"data": {
+					"title": "+1 555 010 0100",
+					"position": 2,
+					"link": "tel:+15550100100",
+					"channel": "Phone"
+				}
+			},
+			{
+				"id": "contacts:contact-3",
+				"slug": "contact-3",
+				"status": "published",
+				"data": {
+					"title": "LinkedIn",
+					"position": 3,
+					"link": "https://www.linkedin.com/",
+					"channel": "LinkedIn"
+				}
+			}
+		],
+		"team": [
+			{
+				"id": "team:member-1",
+				"slug": "member-1",
+				"status": "published",
+				"data": {
+					"title": "Alex Morgan",
+					"role": "Founder & Lead",
+					"photo": {
+						"provider": "external",
+						"id": "placeholder-portrait-1",
+						"src": "/placeholders/portrait-1.webp",
+						"alt": "Portrait of Alex Morgan",
+						"width": 900,
+						"height": 1125,
+						"filename": "portrait-1.webp",
+						"mimeType": "image/webp"
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k234",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k233",
+									"text": "Placeholder bio. Two sentences about background and what this person does for clients.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k237",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k235",
+									"text": "How they work:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k236",
+									"text": " one conversation at a time, with a written summary after each.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"position": 1,
+					"featured": true
+				}
+			},
+			{
+				"id": "team:member-2",
+				"slug": "member-2",
+				"status": "published",
+				"data": {
+					"title": "Sam Rivera",
+					"role": "Designer",
+					"photo": {
+						"provider": "external",
+						"id": "placeholder-portrait-2",
+						"src": "/placeholders/portrait-2.webp",
+						"alt": "Portrait of Sam Rivera",
+						"width": 900,
+						"height": 1125,
+						"filename": "portrait-2.webp",
+						"mimeType": "image/webp"
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k239",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k238",
+									"text": "Placeholder bio. Replace with a short, specific description.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k242",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k240",
+									"text": "How they work:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k241",
+									"text": " shows early drafts and asks a lot of questions.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"position": 2
+				}
+			},
+			{
+				"id": "team:member-3",
+				"slug": "member-3",
+				"status": "published",
+				"data": {
+					"title": "Jordan Lee",
+					"role": "Engineer",
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k244",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k243",
+									"text": "Placeholder bio. A member without a photo shows initials instead.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k247",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k245",
+									"text": "How they work:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k246",
+									"text": " small releases, tested with real content.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"position": 3
+				}
+			}
+		],
+		"services": [
+			{
+				"id": "services:service-1",
+				"slug": "service-1",
+				"status": "published",
+				"data": {
+					"title": "Starter",
+					"photo": {
+						"provider": "external",
+						"id": "placeholder-service-1",
+						"src": "/placeholders/service-1.webp",
+						"alt": "Placeholder image",
+						"width": 1200,
+						"height": 900,
+						"filename": "service-1.webp",
+						"mimeType": "image/webp"
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k249",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k248",
+									"text": "For teams that need a clear first version.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k251",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k250",
+									"text": "One workshop",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k253",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k252",
+									"text": "A small, focused site",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k255",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k254",
+									"text": "Two rounds of feedback",
+									"marks": []
+								}
+							]
+						}
+					],
+					"button_label": "Ask about this",
+					"button_url": "/contact?topic=Starter#inquiry",
+					"position": 1
+				}
+			},
+			{
+				"id": "services:service-2",
+				"slug": "service-2",
+				"status": "published",
+				"data": {
+					"title": "Growth",
+					"photo": {
+						"provider": "external",
+						"id": "placeholder-service-2",
+						"src": "/placeholders/service-2.webp",
+						"alt": "Placeholder image",
+						"width": 1200,
+						"height": 900,
+						"filename": "service-2.webp",
+						"mimeType": "image/webp"
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k257",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k256",
+									"text": "For teams with content and a site that no longer fits.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k259",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k258",
+									"text": "Content review",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k261",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k260",
+									"text": "Redesign and migration",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k263",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k262",
+									"text": "Editor training",
+									"marks": []
+								}
+							]
+						}
+					],
+					"button_label": "Ask about this",
+					"button_url": "/contact?topic=Growth#inquiry",
+					"position": 2
+				}
+			},
+			{
+				"id": "services:service-3",
+				"slug": "service-3",
+				"status": "published",
+				"data": {
+					"title": "Partner",
+					"photo": {
+						"provider": "external",
+						"id": "placeholder-service-3",
+						"src": "/placeholders/service-3.webp",
+						"alt": "Placeholder image",
+						"width": 1200,
+						"height": 900,
+						"filename": "service-3.webp",
+						"mimeType": "image/webp"
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k265",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k264",
+									"text": "For teams that want ongoing help.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k267",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k266",
+									"text": "Monthly planning",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k269",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k268",
+									"text": "Continuous improvements",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k271",
+							"style": "normal",
+							"markDefs": [],
+							"listItem": "bullet",
+							"level": 1,
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k270",
+									"text": "Priority support",
+									"marks": []
+								}
+							]
+						}
+					],
+					"button_label": "Ask about this",
+					"button_url": "/contact?topic=Partner#inquiry",
+					"position": 3
+				}
+			}
+		],
+		"stories": [
+			{
+				"id": "stories:story-1",
+				"slug": "story-1",
+				"status": "published",
+				"data": {
+					"title": "From many pages to one story",
+					"photo": {
+						"provider": "external",
+						"id": "placeholder-story-1",
+						"src": "/placeholders/story-1.webp",
+						"alt": "Placeholder image",
+						"width": 1200,
+						"height": 1500,
+						"filename": "story-1.webp",
+						"mimeType": "image/webp"
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k273",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k272",
+									"text": "A placeholder client, 40 people.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"steps": [
+						{
+							"title": "Starting point",
+							"detail": "Five microsites, each with its own message."
+						},
+						{
+							"title": "Workshops",
+							"detail": "The team looked at each one with a single question: where do customers recognise us?"
+						},
+						{
+							"title": "Finding the thread",
+							"detail": "One message emerged, and most pages turned out to be optional."
+						},
+						{
+							"title": "Writing",
+							"detail": "The team wrote the new pages themselves, with feedback on each draft."
+						},
+						{
+							"title": "Outcome",
+							"detail": "One site, a third of the pages, and a team that keeps it current."
+						}
+					],
+					"position": 1
+				}
+			},
+			{
+				"id": "stories:story-2",
+				"slug": "story-2",
+				"status": "published",
+				"data": {
+					"title": "From questions to a direction",
+					"photo": {
+						"provider": "external",
+						"id": "placeholder-story-2",
+						"src": "/placeholders/story-2.webp",
+						"alt": "Placeholder image",
+						"width": 1200,
+						"height": 1500,
+						"filename": "story-2.webp",
+						"mimeType": "image/webp"
+					},
+					"body": [
+						{
+							"_type": "block",
+							"_key": "k275",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k274",
+									"text": "A placeholder startup, 6 people.",
+									"marks": []
+								}
+							]
+						}
+					],
+					"steps": [
+						{
+							"title": "Starting point",
+							"detail": "A product, but no words for it yet."
+						},
+						{
+							"title": "Discovery",
+							"detail": "Ten customer conversations in two weeks."
+						},
+						{
+							"title": "Outcome",
+							"detail": "A first landing page, live in a month."
+						}
+					],
+					"position": 2
+				}
+			}
+		],
+		"forms": [
+			{
+				"id": "forms:inquiry",
+				"slug": "inquiry",
+				"status": "published",
+				"data": {
+					"title": "Start a project",
+					"name_label": "Your name",
+					"email_label": "Email",
+					"phone_label": "Phone (optional)",
+					"company_label": "Company (optional)",
+					"message_label": "What do you need help with?",
+					"topic_prefix": "I am interested in:",
+					"consent_label": "I agree that my details are stored and used to reply to this request, as described in the",
+					"privacy_label": "privacy policy",
+					"submit_label": "Send",
+					"sending": "Sending…",
+					"success": "Thank you. We will be in touch soon.",
+					"invalid": "The submitted data is not valid.",
+					"incomplete": "Please fill in all required fields.",
+					"consent_error": "Please agree to the privacy policy to send the form.",
+					"verification_error": "Verification failed. Please try again.",
+					"send_error": "We could not confirm your request. Please try again later.",
+					"unavailable": "This form cannot send yet. You can create a draft and send it to us yourself.",
+					"draft_label": "Create draft",
+					"draft_notice": "Your request has not been sent. Copy the text below and send it to us directly."
+				}
+			}
+		]
+	}
+}

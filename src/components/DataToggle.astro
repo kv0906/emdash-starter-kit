@@ -1,0 +1,67 @@
+---
+/**
+ * Dev-only switch between real content and the stress fixtures in src/utils/worst-case.ts.
+ * Sets ?data= on the current URL, so a reload keeps the state; links inside the site keep it too.
+ * Base.astro renders this only when import.meta.env.DEV, so it never ships.
+ */
+import { DATA_MODES } from "../utils/data-mode";
+
+const current = Astro.url.searchParams.get("data") ?? "";
+const states = [
+	{ value: "", label: "Demo data" },
+	...DATA_MODES.map((value) => ({ value, label: { worst: "Worst case", empty: "Empty", one: "One" }[value] })),
+];
+const hrefFor = (value: string) => {
+	const url = new URL(Astro.url);
+	if (value) url.searchParams.set("data", value);
+	else url.searchParams.delete("data");
+	return url.pathname + url.search + url.hash;
+};
+---
+
+<nav class="dev-data-toggle" aria-label="Dev data">
+	{states.map((s) => <a href={hrefFor(s.value)} aria-current={s.value === current ? "true" : undefined}>{s.label}</a>)}
+</nav>
+
+<script is:inline define:vars={{ current }}>
+	// Keep the chosen dataset when following links inside the site.
+	if (current)
+		document.querySelectorAll("a[href^='/']:not(.dev-data-toggle a)").forEach((a) => {
+			const url = new URL(a.href);
+			url.searchParams.set("data", current);
+			a.href = url.pathname + url.search + url.hash;
+		});
+</script>
+
+<style>
+	.dev-data-toggle {
+		position: fixed;
+		left: 50%;
+		bottom: 12px;
+		z-index: 1000;
+		translate: -50% 0;
+		display: flex;
+		gap: 2px;
+		padding: 3px;
+		border-radius: 999px;
+		background: #e5e5e5;
+		box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+		font: 12px/1 system-ui, sans-serif;
+		white-space: nowrap;
+	}
+	/* EmDash's editor toolbar sits bottom-centre for a signed-in editor: stack above it. */
+	:global(body:has(#emdash-toolbar:not([hidden]))) .dev-data-toggle {
+		bottom: 72px;
+	}
+	.dev-data-toggle a {
+		padding: 7px 10px;
+		border-radius: 999px;
+		color: #444;
+		text-decoration: none;
+	}
+	.dev-data-toggle a[aria-current] {
+		background: #fff;
+		color: #111;
+		box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+	}
+</style>
