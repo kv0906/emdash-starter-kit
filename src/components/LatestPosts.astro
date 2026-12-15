@@ -1,0 +1,35 @@
+---
+import { getEmDashCollection, sanitizeHref } from "emdash";
+import site from "../../site.config.mjs";
+import { paths } from "../utils/links";
+import { getBlock } from "../utils/blocks";
+import { postLimit } from "../utils/blog";
+import { stressData } from "../utils/data-mode";
+import PostCards from "./PostCards.astro";
+
+const [realLatest, stress] = await Promise.all([getBlock("latest-posts", Astro.cache), stressData(Astro.url)]);
+const latest = realLatest && (stress?.blocks["latest-posts"] ?? realLatest);
+const limit = postLimit(latest?.data.post_limit, 3);
+const result = await getEmDashCollection("posts", {
+	status: "published",
+	orderBy: { featured_home: "desc", published_at: "desc" },
+	limit,
+});
+if (result.error) throw result.error;
+if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+const posts = stress ? stress.posts.slice(0, limit) : result.entries;
+---
+
+{posts.length > 0 && (
+	<section class="container">
+		<h2 {...latest?.edit.title}>{latest?.data.title ?? site.ui.latestPosts}</h2>
+		<PostCards posts={posts} placement="home" />
+		{latest?.data.button_label && (
+			<p class="see-all">
+				<a class="tap-link" href={sanitizeHref(latest.data.button_url || paths.blog)}>
+					<span {...latest.edit.button_label}>{latest.data.button_label}</span> →
+				</a>
+			</p>
+		)}
+	</section>
+)}

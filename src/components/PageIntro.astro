@@ -1,0 +1,18 @@
+---
+/** Page header for routes that are not a CMS page (blog listing, 404): eyebrow, title, lead and a slot. */
+interface Props {
+	eyebrow?: string;
+	title: string;
+	lead?: string;
+	/** Inline-edit proxy (entry.edit) of the block that supplies the text, so EmDash Edit mode can edit each line. */
+	edit?: Record<string, object | undefined>;
+}
+const { eyebrow, title, lead, edit } = Astro.props;
+---
+
+<section class="container">
+	{eyebrow && <p class="eyebrow" {...edit?.eyebrow}>{eyebrow}</p>}
+	<h1 {...edit?.title}>{title}</h1>
+	{lead && <p class="prose muted" {...edit?.body}>{lead}</p>}
+	<slot />
+</section>

@@ -1,0 +1,517 @@
+---
+/**
+ * Renders one entry of the EmDash `pages` collection. All copy and images
+ * (title, lead, cover, body) are edited in the admin; the layout lives here.
+ *
+ * The body is split into sections at each H2. Editors control the layout
+ * through content alone:
+ * - a section with an image renders text and image side by side, alternating sides;
+ * - a section with a Quote block renders as a full-width accent band; a bulleted list in it becomes
+ *   a roots diagram (first item above ground, the rest are roots), and bold words in the Quote get a hand-drawn underline;
+ * - on the home page, a bulleted list beside an image becomes paper notes a visitor can tick;
+ * - a bulleted list where every line has "→" renders as "old → new" rows;
+ * - each H3 inside a section starts a card (services, team members, FAQ);
+ * - a numbered list renders as numbered step cards (global.css).
+ *
+ * The page's "template" field picks the variant: Standard, Team (H3 "Name · Role" profile cards),
+ * Timeline (H3 milestones on a scroll-filled track) or Layered hero (parallax hero). See DESIGN.md.
+ */
+import { getEditMeta, getSeoMeta, getSiteSettingsWithCacheHint, sanitizeHref } from "emdash";
+import PageSection from "./PageSection.astro";
+import type { getEmDashEntry } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import site from "../../site.config.mjs";
+import { paths } from "../utils/links";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import { getBlock } from "../utils/blocks";
+import { stressData } from "../utils/data-mode";
+import RootDivider from "./RootDivider.astro";
+import RootsDiagram from "./RootsDiagram.astro";
+import { ChevronDown } from "@lucide/astro";
+// Default hero artwork, used until the editor uploads layers on the page (fields scene, subject, foreground).
+// Replace these files to rebrand; DESIGN.md › Hero lists the sizes and the coordinates the layers share.
+import heroForeground from "../assets/hero/foreground.webp";
+import heroForegroundSmall from "../assets/hero/foreground-720.webp";
+import heroScene from "../assets/hero/scene.webp";
+import heroSceneSmall from "../assets/hero/scene-1200.webp";
+import heroSubject from "../assets/hero/subject.webp";
+import heroSubjectSmall from "../assets/hero/subject-400.webp";
+
+type PageEntry = NonNullable<Awaited<ReturnType<typeof getEmDashEntry<"pages">>>["entry"]>;
+interface Props {
+	page: PageEntry;
+	isHome?: boolean;
+	/** The closing call to action at the end of the page. Off on pages that already have the form. */
+	closingCta?: boolean;
+	/** Each section with H3s becomes a chapter: H2, intro and image stay on the left, each H3 is a milestone on the timeline. */
+	timeline?: boolean;
+	/** Each H3 "Name · Role" becomes a profile card; the first person of a section is the large card. The portrait is the image right below the H3. */
+	profiles?: boolean;
+}
+const { isHome = false, closingCta = true } = Astro.props;
+const stress = await stressData(Astro.url);
+const page = stress?.page(Astro.props.page) ?? Astro.props.page;
+const template = page.data.template;
+const timeline = template ? template === "Timeline" : Astro.props.timeline;
+const profiles = template ? template === "Team" : Astro.props.profiles;
+const heroBanner = template ? template === "Layered hero" : isHome;
+const layout = page.data.sections ?? [];
+const bodyAt = layout.findIndex(s => s._type === "article");
+const before = layout.slice(0, Math.max(0, bodyAt));
+const afterBody = layout.slice(bodyAt + 1).filter(s => s._type !== "article");
+
+const settings = await getSiteSettingsWithCacheHint();
+if (Astro.cache?.enabled) Astro.cache.set(settings.cacheHint);
+const { siteTitle } = resolveStarterSiteIdentity(settings.data);
+// Button text and the closing call to action are edited in the admin, under Content blocks.
+const [realHeroButton, realClosing] = await Promise.all([
+	heroBanner ? getBlock("home-hero", Astro.cache) : null,
+	closingCta && !page.data.hide_cta ? getBlock("closing-cta", Astro.cache) : null,
+]);
+const heroButton = realHeroButton && (stress?.blocks["home-hero"] ?? realHeroButton);
+const closing = realClosing && (stress?.blocks["closing-cta"] ?? realClosing);
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	defaultDescription: page.data.lead,
+	defaultOgImage: page.data.cover?.src ? new URL(page.data.cover.src, Astro.url).href : undefined,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+});
+
+type Block = { _type: string; style?: string; [key: string]: unknown };
+const blocks = (page.data.content ?? []) as Block[];
+const editing = Boolean(getEditMeta(page.data.content));
+const groups: Block[][] = [];
+for (const block of blocks) {
+	if (block.style === "h2" || groups.length === 0) groups.push([]);
+	groups[groups.length - 1]!.push(block);
+}
+let splitIndex = 0;
+const sections = groups.map((group) => {
+	// The section image is the one before the first H3; an image below an H3 belongs to that card.
+	const firstH3 = group.findIndex((b) => b.style === "h3");
+	const image = group.find((b, i) => b._type === "image" && (firstH3 < 0 || i < firstH3));
+	const band = group.some((b) => b.style === "blockquote");
+	const reverse = image ? splitIndex++ % 2 === 1 : false;
+	const intro: Block[] = [];
+	const cards: Block[][] = [];
+	for (const b of group) {
+		if (b === image) continue;
+		if (b.style === "h3") cards.push([b]);
+		else (cards.at(-1) ?? intro).push(b);
+	}
+	// A list where every line has "→" becomes "old → new" rows: the old is struck through, the new revealed.
+	// Split at the first arrow only; later arrows belong to the new part. Timeline chapters have no such rows.
+	const bullets = intro.filter((b) => b.listItem);
+	const isChapter = timeline && cards.length > 0;
+	const shifts =
+		!isChapter && bullets.length > 0 && bullets.every((b) => textOf(b).includes("→"))
+			? bullets.map((b) => splitFirst(textOf(b), "→"))
+			: null;
+	// Numbered lists keep the step-card style (global.css); only bulleted lists become roots or paper notes.
+	const plain = !isChapter && !shifts && bullets.every((b) => b.listItem === "bullet");
+	// Accent band with a list: the first line sits above ground, the rest are roots below.
+	const roots = plain && band && bullets.length >= 2 ? bullets.map(textOf) : null;
+	// Home page, section with an image: each list line is a paper note the visitor can tick.
+	// The paragraph after the list (a follow-up link) sits below the notes and lifts when one is ticked.
+	const notes = plain && !band && isHome && image && bullets.length > 0 ? bullets.map(textOf) : null;
+	const text = intro.filter((b) => !b.listItem);
+	const firstItem = intro.indexOf(bullets[0]!);
+	const after = notes ? text.filter((b) => intro.indexOf(b) > firstItem) : [];
+	return {
+		intro: shifts || roots || notes ? text.filter((b) => !after.includes(b)) : intro,
+		after,
+		cards,
+		image,
+		band,
+		reverse,
+		shifts,
+		roots,
+		notes,
+	};
+});
+/** Profile card: H3 "Name · Role", the portrait (if any), the rest is the bio. */
+function toProfile(card: Block[]) {
+	const [name, role] = splitFirst(textOf(card[0]!), "·");
+	const photo = card.find((b) => b._type === "image");
+	// Leave abbreviated titles ("Dr.", "Prof.") out of the initials; NFC so letters typed as combining sequences stay one character.
+	const all = name.normalize("NFC").split(/\s+/).filter(Boolean);
+	const words = all.some((w) => !w.endsWith(".")) ? all.filter((w) => !w.endsWith(".")) : all;
+	const initials = [words[0], words.length > 1 ? words.at(-1) : undefined].map((w) => w?.[0] ?? "").join("").toUpperCase();
+	return { name, role, photo, initials, bio: card.slice(1).filter((b) => b !== photo) };
+}
+/** Split at the first separator; the second part keeps any later separators. */
+function splitFirst(text: string, sep: string): [string, string] {
+	const i = text.indexOf(sep);
+	return i < 0 ? [text.trim(), ""] : [text.slice(0, i).trim(), text.slice(i + sep.length).trim()];
+}
+function textOf(b: Block) {
+	return ((b.children ?? []) as { text?: string }[]).map((c) => c.text ?? "").join("");
+}
+let chapter = 0;
+const cover = page.data.cover;
+const hasArt = Boolean(cover);
+const { scene, subject, foreground } = page.data;
+---
+
+<Base
+	title={isHome && seo.ogTitle === page.data.title ? siteTitle : seo.ogTitle}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	content={{ collection: "pages", id: page.data.id, slug: page.id }}
+>
+	<Fragment slot="preload">
+		{heroBanner && !scene && <link rel="preload" as="image" href={heroSceneSmall.src} media="(max-width: 899px)" fetchpriority="high" />}
+		{heroBanner && !scene && <link rel="preload" as="image" href={heroScene.src} media="(min-width: 900px)" fetchpriority="high" />}
+	</Fragment>
+	{
+		heroBanner ? (
+			<section class="hero" aria-labelledby="hero-title" data-hero>
+				<div class="hero-stage" aria-hidden="true">
+					<div class="hero-scene" data-depth="0.12">
+						{/* Mobile (below 900px) always loads the small file: soft artwork does not need desktop sharpness */}
+						{scene ? <Image image={scene} class="hero-backdrop" priority alt="" /> : <picture>
+							<source media="(max-width: 899px)" srcset={heroSceneSmall.src} />
+							<img
+								class="hero-backdrop"
+								src={heroScene.src}
+								width={heroScene.width}
+								height={heroScene.height}
+								alt=""
+								fetchpriority="high"
+							/>
+						</picture>}
+					</div>
+					<div class="hero-scene hero-subjectlayer" data-depth="0.12">
+						{subject ? <Image image={subject} class="hero-subject" priority alt="" /> : <picture>
+							<source media="(max-width: 899px)" srcset={heroSubjectSmall.src} />
+							<img class="hero-subject" src={heroSubject.src} width={heroSubject.width} height={heroSubject.height} alt="" />
+						</picture>}
+						<div class="hero-motes">
+							<span /><span /><span /><span /><span /><span /><span />
+						</div>
+					</div>
+				</div>
+				<div class="container hero-copy">
+					<h1 id="hero-title" class="enter" data-depth="0.38" data-fade {...page.edit.title}>
+						{page.data.title}
+					</h1>
+					{page.data.lead && (
+						<p class="lead enter" data-depth="0.38" data-fade {...page.edit.lead}>
+							{page.data.lead}
+						</p>
+					)}
+					{heroButton?.data.button_label && (
+						<a
+							class="button hero-cta enter"
+							href={sanitizeHref(heroButton.data.button_url || paths.inquiry)}
+							data-depth="0.38"
+							data-fade
+							{...heroButton.edit.button_label}
+						>
+							{heroButton.data.button_label}
+						</a>
+					)}
+				</div>
+				{foreground ? <Image image={foreground} class="hero-fg" data-depth="-0.12" alt="" /> : <picture>
+					<source media="(max-width: 899px)" srcset={heroForegroundSmall.src} />
+					<img
+					class="hero-fg"
+					data-depth="-0.12"
+					fetchpriority="low"
+					src={heroForeground.src}
+					width={heroForeground.width}
+					height={heroForeground.height}
+					alt=""
+					aria-hidden="true"
+				/>
+				</picture>}
+				<a class="hero-scroll" href="#content" aria-label={site.ui.scrollDown} data-fade>
+					<ChevronDown size={22} stroke-width={1.75} aria-hidden="true" />
+				</a>
+			</section>
+		) : (
+				<section class:list={["container page-intro", { "page-intro-art": hasArt }]}>
+					{
+						cover && (
+							<div class="intro-art cover-art" {...page.edit.cover}>
+								<Image image={cover} priority />
+							</div>
+						)
+					}
+					<h1 class="enter" {...page.edit.title}>{page.data.title}</h1>
+					{
+						page.data.lead && (
+							<p class="prose lead enter" {...page.edit.lead}>
+								{page.data.lead}
+							</p>
+						)
+					}
+				</section>
+		)
+	}
+	<slot name="after-intro" />
+	<div id="content"></div>
+	{!isHome && <RootDivider />}
+	{before.map(section => <PageSection section={section} />)}
+	{
+		// EmDash Edit mode: the body is one inline editor, because the editor attaches to a whole Portable Text
+		// field, not to the split sections. Leave Edit mode to see the layout again.
+		editing ? (
+			<section class="container content-edit">
+				<div class="prose page-body">
+					<PortableText value={page.data.content} />
+				</div>
+			</section>
+		) : sections.map((s) => timeline && s.cards.length > 0 ? (
+			<section class="content-section no-rule tl-chapter">
+				<div class="container tl-inner">
+					<header class="tl-head">
+						<p class="tl-eyebrow" data-reveal>{site.ui.chapter} {String(++chapter).padStart(2, "0")}</p>
+						<div class="prose page-body">
+							<PortableText value={s.intro} />
+						</div>
+						{s.image && (
+							<div class="content-figure reveal">
+								<PortableText value={[s.image]} />
+							</div>
+						)}
+					</header>
+					<ol class="tl-steps" data-timeline>
+						{s.cards.map((card) => (
+							<li class="tl-step">
+								<PortableText value={card} />
+							</li>
+						))}
+					</ol>
+				</div>
+			</section>
+		) : (
+			<section
+				class:list={[
+					"content-section no-rule",
+					{
+						"is-band": s.band,
+						"is-split": s.image,
+						"is-reverse": s.reverse,
+						"has-cards": s.cards.length > 0,
+						"is-shift": s.shifts,
+						"has-notes": s.notes,
+						"has-roots": s.roots,
+					},
+				]}
+			>
+				<div class="container content-inner">
+					<div class:list={["page-body reveal", { prose: !s.shifts && !(profiles && s.cards.length) }]}>
+						<PortableText value={s.intro} />
+						{s.notes && (
+							<ul class="notes">
+								{s.notes.map((t, i) => (
+									<li data-reveal style={`--i:${i}`}>
+										<label class="note">
+											<input type="checkbox" class="note-check" />
+											<svg class="note-tick" viewBox="0 0 24 24" aria-hidden="true">
+												<path pathLength="1" d="M5.5 12.5l4 4L18.5 7" />
+											</svg>
+											<span>{t}</span>
+										</label>
+									</li>
+								))}
+							</ul>
+						)}
+						{s.after.length > 0 && (
+							<div class="notes-after">
+								<PortableText value={s.after} />
+							</div>
+						)}
+						{s.roots && <RootsDiagram items={s.roots} />}
+						{s.shifts && (
+							<ul class="shift-list">
+								{s.shifts.map(([from, to]) => (
+									<li class="shift-row" data-reveal>
+										<s class="shift-old">{from}</s>
+										{to && (
+											<>
+												<span class="sr-only">{site.ui.replacedBy}</span>
+												<svg class="shift-arrow" viewBox="0 0 96 20" aria-hidden="true">
+													<path d="M2 10H92L82 2L92 10L82 18" />
+												</svg>
+												<span class="shift-new">{to}</span>
+											</>
+										)}
+									</li>
+								))}
+							</ul>
+						)}
+						{profiles && s.cards.length > 0 && (
+							<div class="profiles">
+								{s.cards.map(toProfile).map((p, i) => (
+									<article class:list={["profile", { "is-featured": i === 0 }]} data-reveal style={`--i:${i}`}>
+										<div class="profile-photo">
+											<span class="profile-initials" aria-hidden="true">{p.initials}</span>
+											{p.photo && <PortableText value={[p.photo]} />}
+										</div>
+										<div class="profile-body">
+											{p.role && <p class="profile-role">{p.role}</p>}
+											<h3>{p.name}</h3>
+											<PortableText value={p.bio} />
+										</div>
+									</article>
+								))}
+							</div>
+						)}
+						{!profiles && s.cards.length > 0 && (
+							<div class="sub-cards">
+								{s.cards.map((card) => (
+									<div class="sub-card">
+										<PortableText value={card} />
+									</div>
+								))}
+							</div>
+						)}
+					</div>
+					{s.image && (
+						<div class="content-figure reveal">
+							<PortableText value={[s.image]} />
+						</div>
+					)}
+				</div>
+			</section>
+		))
+	}
+	{afterBody.map(section => <PageSection section={section} />)}
+	<slot />
+	{
+		closing && (
+			<section class="container closing-cta reveal">
+				<h2 {...closing.edit.title}>{closing.data.title}</h2>
+				{closing.data.body && <p class="prose" {...closing.edit.body}>{closing.data.body}</p>}
+				{closing.data.button_label && (
+					<a class="button" href={sanitizeHref(closing.data.button_url || paths.inquiry)} {...closing.edit.button_label}>
+						{closing.data.button_label}
+					</a>
+				)}
+			</section>
+		)
+	}
+</Base>
+
+<script>
+	// A portrait that fails to load (deleted from the library): remove it so the initials underneath show.
+	for (const img of document.querySelectorAll<HTMLImageElement>(".profile-photo img")) {
+		const drop = () => (img.closest("figure") ?? img).remove();
+		if (img.complete && !img.naturalWidth) drop();
+		else img.addEventListener("error", drop, { once: true });
+	}
+</script>
+
+<script>
+	// Timeline: the track fills with scroll position, each milestone appears when the fill reaches it.
+	// A milestone is "reached" when its top rises to 62% of the viewport height.
+	// Reduced motion: every milestone's content is visible from the start, only the dots change colour with scroll.
+	const tracks = [...document.querySelectorAll<HTMLElement>("[data-timeline]")];
+	const showAll = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	if (tracks.length) {
+		let queued = false;
+		const update = () => {
+			queued = false;
+			const line = innerHeight * 0.62;
+			for (const track of tracks) {
+				const box = track.getBoundingClientRect();
+				const fill = Math.min(Math.max((line - box.top) / box.height, 0), 1);
+				track.style.setProperty("--fill", fill.toFixed(4));
+				for (const step of track.children as HTMLCollectionOf<HTMLElement>) {
+					// is-active (the dot) follows the fill both ways; is-reached (the content) only turns on once.
+					const active = step.getBoundingClientRect().top < line;
+					step.classList.toggle("is-active", active);
+					if (active || showAll) step.classList.add("is-reached");
+				}
+			}
+		};
+		addEventListener("scroll", () => {
+			if (!queued) (queued = true), requestAnimationFrame(update);
+		}, { passive: true });
+		addEventListener("resize", update);
+		addEventListener("pageshow", update);
+	}
+</script>
+
+<script>
+	// Layered hero parallax: the backdrop moves slower than the page, the foreground layer
+	// faster, the copy drifts slowly and fades. data-depth > 0 is slower than the page, < 0 faster.
+	const hero = document.querySelector<HTMLElement>("[data-hero]");
+	const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+	if (hero && !reduce.matches) {
+		const layers = [...hero.querySelectorAll<HTMLElement>("[data-depth], [data-fade]")].map((el) => ({
+			el,
+			depth: Number(el.dataset.depth ?? 0),
+			fade: el.hasAttribute("data-fade"),
+		}));
+		let ticking = false;
+		const update = () => {
+			ticking = false;
+			const h = hero.offsetHeight;
+			const y = Math.min(Math.max(-hero.getBoundingClientRect().top, 0), h);
+			for (const { el, depth, fade } of layers) {
+				if (depth) el.style.translate = `0 ${(y * depth).toFixed(1)}px`;
+				// Fully faded after ~55% of the hero has scrolled, before the copy reaches the header.
+				if (fade) el.style.opacity = String(Math.max(0, 1 - y / (h * 0.55)));
+			}
+		};
+		addEventListener(
+			"scroll",
+			() => {
+				if (!ticking) (ticking = true), requestAnimationFrame(update);
+			},
+			{ passive: true },
+		);
+		addEventListener("pageshow", update);
+	}
+</script>
+
+<script>
+	// Quote on an accent band: words darken one by one with scroll position, bold phrases get a hand-drawn underline that follows.
+	// Runs from the quote's top reaching 85% of the viewport to 40%. Without JS or with reduced motion: text and underline are visible.
+	const quotes = [...document.querySelectorAll<HTMLElement>(".is-band blockquote")];
+	if (quotes.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		for (const q of quotes) {
+			const nodes: Text[] = [];
+			const walker = document.createTreeWalker(q, NodeFilter.SHOW_TEXT);
+			while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+			let i = 0;
+			for (const node of nodes) {
+				const frag = document.createDocumentFragment();
+				for (const part of node.data.split(/(\s+)/)) {
+					if (!part.trim()) {
+						frag.append(part);
+						continue;
+					}
+					const word = document.createElement("span");
+					word.className = "qw";
+					word.style.setProperty("--i", String(i++));
+					word.textContent = part;
+					frag.append(word);
+				}
+				node.replaceWith(frag);
+			}
+			q.style.setProperty("--n", String(i));
+			q.classList.add("is-words");
+		}
+		let queued = false;
+		const update = () => {
+			queued = false;
+			for (const q of quotes) {
+				const p = (innerHeight * 0.85 - q.getBoundingClientRect().top) / (innerHeight * 0.45);
+				q.style.setProperty("--p", Math.min(Math.max(p, 0), 1).toFixed(3));
+			}
+		};
+		addEventListener("scroll", () => {
+			if (!queued) (queued = true), requestAnimationFrame(update);
+		}, { passive: true });
+		addEventListener("resize", update);
+		addEventListener("pageshow", update);
+	}
+</script>

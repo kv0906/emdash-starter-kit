@@ -1,0 +1,11 @@
+<svg viewBox="36.4 60.4 1171.2 1171.2" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path pathLength="1" id="mirror-frame" d="M627 166C477 166 351 337 351 516C351 662 423 783 544 846C586 868 596 896 591 937C587 976 566 1023 566 1058C566 1097 588 1126 620 1126C652 1126 674 1097 674 1058C674 1023 653 976 649 937C644 896 654 868 696 846C817 783 893 662 893 516C893 337 777 166 627 166Z" />
+    <ellipse pathLength="1" id="mirror-glass" cx="622" cy="515" rx="223" ry="294" />
+    <path pathLength="1" id="ground" d="M486 704C559 658 664 659 749 707" />
+    <g class="m-plant">
+      <path pathLength="1" id="stem-right-leaf" d="M604 671C603 628 616 590 626 551C643 468 692 423 767 419C757 488 742 519 684 536C657 544 636 547 618 582" />
+      <path pathLength="1" id="left-leaf" d="M618 583C603 564 586 563 564 559C512 550 490 522 475 463C544 453 600 484 618 555" />
+    </g>
+  </g>
+</svg>

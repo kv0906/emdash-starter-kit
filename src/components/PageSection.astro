@@ -1,0 +1,117 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import { getEmDashCollection, getMenuWithCacheHint, sanitizeHref } from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import type { PageSectionsBlock } from "../../emdash-env";
+import { getBlock } from "../utils/blocks";
+import { stressData } from "../utils/data-mode";
+import promoArt from "../assets/promo.svg";
+import { paths } from "../utils/links";
+import LatestPosts from "./LatestPosts.astro";
+import Pillars from "./Pillars.astro";
+
+interface Props { section: PageSectionsBlock }
+const { section: s } = Astro.props;
+const stress = await stressData(Astro.url);
+const options = { status: "published", orderBy: { position: "asc" } } as const;
+const [team, services, stories, realPromo, explore, menu] = await Promise.all([
+	s._type === "team" && getEmDashCollection("team", options),
+	s._type === "services" && getEmDashCollection("services", options),
+	s._type === "stories" && getEmDashCollection("stories", options),
+	s._type === "promo" && getBlock("promo", Astro.cache),
+	s._type === "explore" && getBlock("explore", Astro.cache),
+	s._type === "explore" && getMenuWithCacheHint("explore"),
+]);
+for (const result of [team, services, stories, menu]) {
+	if (!result) continue;
+	if ("error" in result && result.error) throw result.error;
+	if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+}
+const promo = realPromo && (stress?.blocks.promo ?? realPromo);
+const links = menu && (stress?.menus.explore ?? menu.data?.items ?? []);
+---
+
+{s._type === "latest" && <LatestPosts />}
+{s._type === "pillars" && <Pillars title={s.title} />}
+{s._type === "quote" && <section class="content-section no-rule is-band">
+	<div class="container content-inner"><div class="page-body prose">
+		<blockquote>{s.title}</blockquote>{s.source && <cite>{s.source}</cite>}
+	</div></div>
+</section>}
+{(s._type === "feature" || s._type === "action") && (
+	<section class:list={["content-section no-rule", {"is-split": s._type === "feature" && s.photo}]}>
+		<div class="container content-inner">
+			<div class:list={["page-body reveal", {"closing-cta": s._type === "action"}]}>
+				<h2>{s.title}</h2>
+				{s.body && <PortableText value={s.body} />}
+				{s.button_label && s.button_url && <a class="button" href={sanitizeHref(s.button_url)}>{s.button_label}</a>}
+			</div>
+			{s._type === "feature" && s.photo && <div class="content-figure reveal"><Image image={s.photo} /></div>}
+		</div>
+	</section>
+)}
+{(s._type === "team" || s._type === "services") && (
+	<section class="content-section no-rule has-cards">
+		<div class="container content-inner"><div class:list={["page-body reveal", {prose: services}]}>
+			<h2>{s.title}</h2>
+			{s.body && <PortableText value={s.body} />}
+			{team && <div class="profiles">{team.entries.map(({data,edit},i) => (
+				<article class:list={["profile", {"is-featured":data.featured}]} data-reveal style={`--i:${i}`}>
+					<div class="profile-photo">
+						<span class="profile-initials" aria-hidden="true">{data.title.split(/\s+/).filter(w => !w.endsWith(".")).filter((_,j,a) => !j || j === a.length-1).map(w => w[0]).join("").toUpperCase()}</span>
+						{data.photo && <figure><Image image={data.photo} /></figure>}
+					</div>
+					<div class="profile-body">
+						{data.role && <p class="profile-role" {...edit.role}>{data.role}</p>}
+						<h3 {...edit.title}>{data.link ? <a href={sanitizeHref(data.link)}>{data.title}</a> : data.title}</h3>
+						{data.body && <PortableText value={data.body} />}
+					</div>
+				</article>
+			))}</div>}
+			{services && <div class="sub-cards">{services.entries.map(({data,edit}) => (
+				<article class="sub-card">
+					{data.photo && <Image image={data.photo} />}
+					<h3 {...edit.title}>{data.title}</h3>
+					{data.body && <PortableText value={data.body} />}
+					{data.button_label && data.button_url && <a class="tap-link" href={sanitizeHref(data.button_url)}>{data.button_label}</a>}
+				</article>
+			))}</div>}
+		</div></div>
+	</section>
+)}
+{stories && stories.entries.map(({data,edit},i) => (
+	<section class="content-section no-rule tl-chapter">
+		<div class="container tl-inner">
+			<header class="tl-head">
+				{s.title && <p class="tl-eyebrow" data-reveal>{s.title} {String(i+1).padStart(2,"0")}</p>}
+				<div class="prose page-body">
+					<h2 {...edit.title}>{data.title}</h2>
+					{data.body && <PortableText value={data.body} />}
+				</div>
+				{data.photo && <div class="content-figure reveal"><Image image={data.photo} /></div>}
+			</header>
+			{data.steps && data.steps.length > 0 && <ol class="tl-steps" data-timeline>{data.steps.map(step => (
+				<li class="tl-step"><h3>{step.title}</h3>{step.detail && <p style="white-space: pre-line">{step.detail}</p>}</li>
+			))}</ol>}
+		</div>
+	</section>
+))}
+{promo && <section class="container promo reveal">
+	{promo.data.illustration ? <Image image={promo.data.illustration} /> : <img src={promoArt.src} alt="" width="200" height="200" loading="lazy" />}
+	<div>
+		{promo.data.eyebrow && <p class="promo-eyebrow" {...promo.edit.eyebrow}>{promo.data.eyebrow}</p>}
+		<h2 {...promo.edit.title}>{s.title || promo.data.title}</h2>
+		{promo.data.body && <p class="muted" {...promo.edit.body}>{promo.data.body}</p>}
+		{promo.data.button_label && <a class="button" href={sanitizeHref(promo.data.button_url || paths.inquiry)} {...promo.edit.button_label}>{promo.data.button_label}</a>}
+	</div>
+</section>}
+{links && links.length > 0 && explore && <section class="container explore">
+	<h2 class="reveal" {...explore.edit.title}>{s.title || stress?.blocks.explore?.data.title || explore.data.title}</h2>
+	<ul class="explore-list reveal">{links.map(l => (
+		<li><a href={sanitizeHref(l.url)} target={l.target}>
+			<span class="explore-label">{l.label}</span>
+			{l.titleAttr && <span class="muted">{l.titleAttr}</span>}
+			<ArrowRight class="explore-arrow" size={20} stroke-width={1.75} aria-hidden="true" />
+		</a></li>
+	))}</ul>
+</section>}

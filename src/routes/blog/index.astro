@@ -1,0 +1,89 @@
+---
+import { getEmDashCollection, getTaxonomyTermsWithCacheHint } from "emdash";
+import site from "../../../site.config.mjs";
+import { paths } from "../../utils/links";
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import PostCards from "../../components/PostCards.astro";
+import { getBlock } from "../../utils/blocks";
+import { postLimit, searchPosts } from "../../utils/blog";
+import { stressData } from "../../utils/data-mode";
+
+const { ui } = site;
+const params = Astro.url.searchParams;
+const query = params.get("q")?.trim().slice(0, 160) ?? "";
+const category = params.get("category") ?? "";
+// The EmDash keyset cursor only carries one sort column. Use offsets for the two-column order.
+const cursor = Number(params.get("cursor"));
+const offset = Number.isSafeInteger(cursor) && cursor > 0 ? cursor : 0;
+const [realIntro, terms, stress] = await Promise.all([
+	getBlock("blog-intro", Astro.cache),
+	getTaxonomyTermsWithCacheHint("category"),
+	stressData(Astro.url),
+]);
+if (Astro.cache?.enabled) Astro.cache.set(terms.cacheHint);
+const intro = realIntro && (stress?.blocks["blog-intro"] ?? realIntro);
+const limit = postLimit(intro?.data.post_limit, stress?.nextCursor ? 3 : 20);
+// Full-text matching must run before pagination. Ordinary browsing stays bounded in D1.
+const result = await getEmDashCollection("posts", {
+	status: "published",
+	orderBy: { featured_listing: "desc", published_at: "desc" },
+	where: category ? { category } : undefined,
+	...(query ? {} : { limit, offset }),
+});
+if (result.error) throw result.error;
+if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+const source = stress ? stress.posts.filter(({ data }) => !category || data.terms?.category?.some((term) => term.slug === category)) : result.entries;
+const matches = searchPosts(source, query);
+const posts = query || stress ? matches.slice(offset, offset + limit) : matches;
+const hasMore = query || stress ? matches.length > offset + limit : result.hasMore;
+const dataMode = stress && params.get("data");
+function listingUrl(start = 0) {
+	const url = new URL(paths.blog, Astro.url);
+	if (query) url.searchParams.set("q", query);
+	if (category) url.searchParams.set("category", category);
+	if (start) url.searchParams.set("cursor", String(start));
+	if (dataMode) url.searchParams.set("data", dataMode);
+	return url.href;
+}
+---
+
+<Base title={intro?.data.title ?? ui.blogTitle} description={intro?.data.body} canonical={listingUrl(offset)}>
+	<PageIntro eyebrow={intro?.data.eyebrow} title={intro?.data.title ?? ui.blogTitle} lead={intro?.data.body} edit={intro?.edit}>
+		<form role="search" action={paths.blog} method="get">
+			{dataMode && <input type="hidden" name="data" value={dataMode} />}
+			<label class="field">
+				<span>{ui.searchPosts}</span>
+				<input type="search" name="q" maxlength="160" value={query} />
+			</label>
+			<label class="field">
+				<span>{ui.category}</span>
+				<select name="category">
+					<option value="">{ui.allCategories}</option>
+					{terms.data.map((term) => <option value={term.slug} selected={category === term.slug}>{term.label}</option>)}
+				</select>
+			</label>
+			<button class="button" type="submit">{ui.search}</button>
+			{(query || category) && <a class="tap-link" href={paths.blog}>{ui.clearFilters}</a>}
+		</form>
+	</PageIntro>
+	<section class="container">
+		{posts.length ? <PostCards posts={posts} placement="listing" /> : <p class="muted">{ui.noPosts}</p>}
+		<nav aria-label={ui.pagination}>
+			{offset > 0 && <a class="tap-link" href={listingUrl()}>{ui.firstPage}</a>}
+			{hasMore && <a class="tap-link" href={listingUrl(offset + limit)}>{ui.nextPage}</a>}
+		</nav>
+	</section>
+</Base>
+
+<style>
+	form, nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
+	}
+	.field { flex: 1 1 15rem; }
+	.field, input, select { min-width: 0; }
+</style>

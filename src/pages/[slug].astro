@@ -1,0 +1,16 @@
+---
+import { decodeSlug, getEmDashEntry } from "emdash";
+import site from "../../site.config.mjs";
+import EditablePage from "../components/EditablePage.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+if (slug === site.pages.home) return Astro.redirect("/", 301);
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", slug);
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!page) return Astro.rewrite("/404");
+---
+
+<EditablePage page={page} />

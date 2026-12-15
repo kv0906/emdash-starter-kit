@@ -1,0 +1,144 @@
+---
+import { getEmDashEntry } from "emdash";
+import { env } from "cloudflare:workers";
+import site from "../../site.config.mjs";
+import EditablePage from "../components/EditablePage.astro";
+import { paths } from "../utils/links";
+import { canSendInquiry } from "../utils/inquiry";
+
+const [pageResult, inquiry] = await Promise.all([
+	getEmDashEntry("pages", site.pages.contact),
+	getEmDashEntry("forms", "inquiry"),
+]);
+for (const { error, cacheHint } of [pageResult, inquiry]) {
+	if (error) throw error;
+	if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+}
+const page = pageResult.entry;
+if (!page) return Astro.rewrite("/404");
+
+const copy = inquiry.entry?.data;
+const ready = canSendInquiry(env);
+const email = copy?.contact_email?.trim();
+const contact = email && /^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(email) ? email : null;
+---
+
+<EditablePage page={page} closingCta={false}>
+	<Fragment slot="after-intro">
+	{copy && <section class="container form-section" id={site.contactAnchor}>
+		<h2>{copy.title}</h2>
+		<form class="form" method="post" action="/api/inquiry" data-inquiry-form
+			data-sending={copy.sending} data-error={copy.send_error} data-topic-prefix={copy.topic_prefix}>
+			{!ready && <p class="form-status">{copy.unavailable} {contact && <a href={`mailto:${contact}`}>{contact}</a>}</p>}
+			<div class="field">
+				<label for="name">{copy.name_label}</label>
+				<input id="name" name="name" autocomplete="name" required maxlength="120" />
+			</div>
+			<div class="field">
+				<label for="email">{copy.email_label}</label>
+				<input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+			</div>
+			<div class="field">
+				<label for="phone">{copy.phone_label}</label>
+				<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" />
+			</div>
+			<div class="field">
+				<label for="company">{copy.company_label}</label>
+				<input id="company" name="company" autocomplete="organization" maxlength="160" />
+			</div>
+			<div class="field">
+				<label for="message">{copy.message_label}</label>
+				<textarea id="message" name="message" rows="5" maxlength="2000"></textarea>
+			</div>
+			<label class="hp" aria-hidden="true">
+				{site.ui.honeypot} <input name="website" tabindex="-1" autocomplete="off" />
+			</label>
+			<label class="checkbox">
+				<input type="checkbox" name="consent" value="yes" required />
+				<span>
+					{copy.consent_label}{" "}
+					<a href={paths.privacy}>{copy.privacy_label}</a>.
+				</span>
+			</label>
+			{ready && <div class="cf-turnstile" data-sitekey={env.TURNSTILE_SITE_KEY} data-language={site.locale}></div>}
+			<button class="button" type="submit" disabled={!ready}>{ready ? copy.submit_label : copy.draft_label}</button>
+			{!ready && <div data-draft hidden>
+				<div class="field">
+					<label for="draft">{copy.draft_notice}</label>
+					<textarea id="draft" rows="8" readonly></textarea>
+				</div>
+			</div>}
+			<p class="form-status" role="status" data-form-status hidden></p>
+		</form>
+	</section>}
+	</Fragment>
+</EditablePage>
+
+{ready && copy && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+	declare global {
+		interface Window { turnstile?: { reset(): void } }
+	}
+
+	const form = document.querySelector<HTMLFormElement>("[data-inquiry-form]");
+	if (form) setup(form);
+
+	function setup(form: HTMLFormElement) {
+		prefill(form);
+		const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+		const draft = form.querySelector<HTMLElement>("[data-draft]");
+		if (draft) {
+			setupDraft(form, draft);
+			button.disabled = false;
+		} else {
+			setupSubmit(form, button);
+		}
+	}
+
+	// A link such as /contact?topic=Workshops#inquiry starts the message for the visitor.
+	function prefill(form: HTMLFormElement) {
+		const topic = new URLSearchParams(location.search).get("topic")?.trim().slice(0, 200);
+		if (topic) form.querySelector<HTMLTextAreaElement>("#message")!.value = `${form.dataset.topicPrefix ?? ""} ${topic}\n`.trimStart();
+	}
+
+	function setupDraft(form: HTMLFormElement, draft: HTMLElement) {
+		const output = draft.querySelector<HTMLTextAreaElement>("textarea")!;
+		form.addEventListener("input", () => {
+			output.value = "";
+			draft.hidden = true;
+		});
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const data = new FormData(form);
+			output.value = [data.get("name"), data.get("email"), data.get("phone"),
+				data.get("company"), data.get("message"), form.querySelector(".checkbox span")?.textContent?.trim()]
+				.filter(Boolean).join("\n");
+			draft.hidden = false;
+			output.focus();
+			output.select();
+		});
+	}
+
+	function setupSubmit(form: HTMLFormElement, button: HTMLButtonElement) {
+		const status = form.querySelector<HTMLElement>("[data-form-status]")!;
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			button.disabled = true;
+			status.hidden = false;
+			status.textContent = form.dataset.sending!;
+			try {
+				const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+				const data: unknown = await res.json();
+				if (!data || typeof data !== "object" || !("message" in data) || typeof data.message !== "string" ||
+					!("ok" in data) || data.ok !== res.ok) throw new Error();
+				status.textContent = data.message;
+				if (data.ok) form.reset();
+			} catch {
+				status.textContent = form.dataset.error!;
+			} finally {
+				button.disabled = false;
+				window.turnstile?.reset();
+			}
+		});
+	}
+</script>
